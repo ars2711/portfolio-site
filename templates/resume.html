@@ -1,0 +1,168 @@
+{% extends "base.html" %} {% block content %}
+<section
+  class="bg-gradient-to-br from-slate-900 via-slate-950 to-slate-900 text-slate-100"
+>
+  <div class="container max-w-5xl mx-auto px-6 py-20 space-y-8">
+    <p class="text-sm uppercase tracking-[0.3em] text-brand">
+      {{ t('nav.resume') }}
+    </p>
+    <div
+      class="flex flex-col gap-6 md:flex-row md:items-center md:justify-between"
+    >
+      <div class="space-y-4">
+        <h1 class="text-4xl md:text-5xl font-bold leading-tight">
+          {{ t('resume.title') }}
+        </h1>
+        <p class="text-lg text-slate-200 max-w-2xl">{{ subtitle }}</p>
+      </div>
+      <div class="flex flex-wrap gap-4">
+        {% if resume_available %}
+        <a
+          href="{{ download_url }}"
+          class="inline-flex items-center gap-2 rounded-full border border-brand/40 bg-brand/10 px-5 py-3 text-sm font-semibold uppercase tracking-[0.2em] text-brand transition hover:bg-brand/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60"
+          aria-label="{{ download_aria }}"
+        >
+          <span aria-hidden="true">⬇</span>
+          {{ download_label }}
+        </a>
+        {% else %}
+        <div
+          class="rounded-full border border-yellow-400/60 bg-yellow-400/20 px-5 py-3 text-xs font-semibold uppercase tracking-[0.2em] text-yellow-100"
+        >
+          {{ missing_copy }}
+        </div>
+        {% endif %}
+        <a
+          href="{{ url_for('contact') }}"
+          class="inline-flex items-center gap-2 rounded-full border border-slate-700 px-5 py-3 text-sm font-semibold uppercase tracking-[0.2em] text-slate-200 transition hover:bg-slate-900/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60"
+        >
+          {{ t('contact.title') }}
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="container max-w-5xl mx-auto px-6 py-16 space-y-16">
+  {% if sections.experience %}
+  <div class="space-y-6">
+    <div>
+      <h2 class="text-2xl font-semibold text-slate-900 dark:text-slate-100">
+        {{ sections.experience.title }}
+      </h2>
+    </div>
+    <div class="space-y-8">
+      {% for item in sections.experience.items %}
+      <article
+        class="rounded-3xl border border-slate-200 bg-white/80 p-6 shadow-lg shadow-slate-200/40 dark:border-slate-800 dark:bg-slate-950/50 dark:shadow-slate-950/40"
+      >
+        <div
+          class="flex flex-col gap-2 md:flex-row md:items-center md:justify-between"
+        >
+          <div>
+            <h3
+              class="text-xl font-semibold text-slate-900 dark:text-slate-100"
+            >
+              {{ item.role }}
+            </h3>
+            <p class="text-sm text-slate-500 dark:text-slate-400">
+              {{ item.company }}
+            </p>
+          </div>
+          <p
+            class="text-xs uppercase tracking-[0.3em] text-slate-400 dark:text-slate-500"
+          >
+            {{ item.period }}
+          </p>
+        </div>
+        {% if item.points %}
+        <ul class="mt-4 space-y-2 text-sm text-slate-600 dark:text-slate-300">
+          {% for point in item.points %}
+          <li class="flex gap-2">
+            <span aria-hidden="true">•</span>
+            <span>{{ point }}</span>
+          </li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+
+  <div class="grid gap-12 md:grid-cols-2">
+    {% if sections.education %}
+    <div class="space-y-5">
+      <h2 class="text-2xl font-semibold text-slate-900 dark:text-slate-100">
+        {{ sections.education.title }}
+      </h2>
+      <ul class="space-y-4">
+        {% for edu in sections.education.items %}
+        <li
+          class="rounded-3xl border border-slate-200 bg-white/80 p-6 shadow-md shadow-slate-200/30 dark:border-slate-800 dark:bg-slate-950/40 dark:shadow-slate-950/40"
+        >
+          <p class="text-lg font-semibold text-slate-900 dark:text-slate-100">
+            {{ edu.degree }}
+          </p>
+          <p class="text-sm text-slate-500 dark:text-slate-400">
+            {{ edu.institution }}
+          </p>
+          <p
+            class="mt-1 text-xs uppercase tracking-[0.3em] text-slate-400 dark:text-slate-500"
+          >
+            {{ edu.period }}
+          </p>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif %} {% if sections.recognition %}
+    <div class="space-y-5">
+      <h2 class="text-2xl font-semibold text-slate-900 dark:text-slate-100">
+        {{ sections.recognition.title }}
+      </h2>
+      <ul class="space-y-3 text-sm text-slate-600 dark:text-slate-300">
+        {% for badge in sections.recognition.items %}
+        <li
+          class="inline-flex items-center gap-2 rounded-full border border-brand/40 bg-brand/10 px-3 py-2 text-brand"
+        >
+          <span aria-hidden="true">🏅</span>
+          <span>{{ badge }}</span>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+  </div>
+
+  {% if sections.toolkit %}
+  <div class="space-y-5">
+    <h2 class="text-2xl font-semibold text-slate-900 dark:text-slate-100">
+      {{ sections.toolkit.title }}
+    </h2>
+    <div class="flex flex-wrap gap-3">
+      {% for tool in sections.toolkit.items %}
+      <span
+        class="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 shadow-sm dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200"
+        >{{ tool }}</span
+      >
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %} {% if cta %}
+  <div
+    class="rounded-3xl border border-slate-200 bg-slate-100/80 p-8 text-slate-700 shadow-inner dark:border-slate-800 dark:bg-slate-900/60 dark:text-slate-200"
+  >
+    <h2 class="text-xl font-semibold">{{ cta.title }}</h2>
+    <p class="mt-2 text-sm">{{ cta.description }}</p>
+    <a
+      href="{{ url_for('contact') }}"
+      class="mt-4 inline-flex items-center gap-2 rounded-full border border-brand/40 bg-brand/10 px-5 py-3 text-sm font-semibold uppercase tracking-[0.2em] text-brand transition hover:bg-brand/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60"
+    >
+      {{ t('contact.subtitle') }}
+    </a>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

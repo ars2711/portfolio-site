@@ -1,0 +1,71 @@
+{
+  "intro": "Explore Arsalan's milestone levels and unlock secret achievements as you scroll.",
+  "panels": [
+    {
+      "id": "level_origin",
+      "level": "Level 01",
+      "title": "Origin Story: Karachi",
+      "subtitle": "Tinkering with geometry shaders and storytelling",
+      "copy": "Kicked off the journey by blending computer graphics studies with a love for narrative. Built early GLSL experiments for interactive poetry nights.",
+      "milestone": "First shader jam",
+      "emoji": "✨",
+      "achievement": "origin",
+      "achievement_label": "Decode Origin"
+    },
+    {
+      "id": "level_bootcamp",
+      "level": "Level 02",
+      "title": "Bootcamp Architect",
+      "subtitle": "Lead instructor for a 12-week web engineering program",
+      "copy": "Designed curriculum around modern stacks, weaving in real client briefs. Graduates shipped production apps and landed roles across MENA.",
+      "milestone": "Mentor rank unlocked",
+      "emoji": "🧑‍🏫",
+      "achievement": "mentor",
+      "achievement_label": "Mentor unlocked"
+    },
+    {
+      "id": "level_research",
+      "level": "Level 03",
+      "title": "Data Storyteller",
+      "subtitle": "Marrying machine learning with visual storytelling",
+      "copy": "Collaborated with a research lab to build dashboards that updated in real-time, turning dense analytics into human stories.",
+      "milestone": "Real-time data pipeline",
+      "emoji": "📊",
+      "achievement": "storyteller",
+      "achievement_label": "Narrative synced"
+    },
+    {
+      "id": "level_immersive",
+      "level": "Level 04",
+      "title": "Immersive Architect",
+      "subtitle": "Shipping experiential web apps for global campaigns",
+      "copy": "Architected WebGL worlds, produced sound design, and choreographed user journeys across multiple timezones and stakeholders.",
+      "milestone": "Global launch",
+      "emoji": "🌐",
+      "achievement": "architect",
+      "achievement_label": "Experience architect"
+    },
+    {
+      "id": "level_ai",
+      "level": "Level 05",
+      "title": "AI Mentor",
+      "subtitle": "Turning knowledge into interactive mentorship",
+      "copy": "Built a conversational mentor that references curated knowledge graphs so aspiring builders can learn Arsalan's process hands-on.",
+      "milestone": "Mentor core online",
+      "emoji": "🤖",
+      "achievement": "ai_core",
+      "achievement_label": "AI core bound"
+    },
+    {
+      "id": "level_future",
+      "level": "Level 06",
+      "title": "Future Collider",
+      "subtitle": "Mixing AR, live data, and collaboration",
+      "copy": "Prototyping multi-user rooms and AR callbacks that blend physical spaces with digital studio rituals.",
+      "milestone": "Collaboration collider",
+      "emoji": "🛸",
+      "achievement": "collider",
+      "achievement_label": "Future bound"
+    }
+  ]
+}

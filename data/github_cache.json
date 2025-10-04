@@ -1,0 +1,73 @@
+{
+  "profile": {
+    "username": "ars2711",
+    "name": "Arsalan Afzal ",
+    "avatar_url": "https://avatars.githubusercontent.com/u/88830771?v=4",
+    "html_url": "https://github.com/ars2711",
+    "bio": "I am a professional Frontend developer. Usually working with frontend and sometimes playing with C++ and Python."
+  },
+  "totals": {
+    "repos": 11,
+    "stars": 1,
+    "followers": 1,
+    "recent": 4
+  },
+  "languages": [
+    {
+      "name": "HTML",
+      "count": 6,
+      "percentage": 60.0
+    },
+    {
+      "name": "JavaScript",
+      "count": 4,
+      "percentage": 40.0
+    }
+  ],
+  "top_repos": [
+    {
+      "name": "pixelbyte",
+      "description": "This is private of the Pixelbyte NFT Website hosting exclusive NFTs.",
+      "stars": 1,
+      "url": "https://github.com/ars2711/pixelbyte",
+      "language": "HTML",
+      "pushed_at": "2024-04-19T09:09:37Z"
+    },
+    {
+      "name": "NeoBox",
+      "description": "CS50 Final Project - Swiss Army Knife Web App",
+      "stars": 0,
+      "url": "https://github.com/ars2711/NeoBox",
+      "language": "HTML",
+      "pushed_at": "2025-10-03T00:07:20Z"
+    },
+    {
+      "name": "nsa-site",
+      "description": "`",
+      "stars": 0,
+      "url": "https://github.com/ars2711/nsa-site",
+      "language": "HTML",
+      "pushed_at": "2025-09-15T08:09:44Z"
+    },
+    {
+      "name": "portfolio",
+      "description": "This is the Front-end development code for my personal portfolio site",
+      "stars": 0,
+      "url": "https://github.com/ars2711/portfolio",
+      "language": "JavaScript",
+      "pushed_at": "2025-09-15T07:46:21Z"
+    },
+    {
+      "name": "arsalan",
+      "description": null,
+      "stars": 0,
+      "url": "https://github.com/ars2711/arsalan",
+      "language": "JavaScript",
+      "pushed_at": "2025-09-09T06:22:26Z"
+    }
+  ],
+  "source": "live",
+  "retrieved_at": "2025-10-03T06:33:41.427282+00:00",
+  "cached_at": 1759473221,
+  "cache_age": 0
+}

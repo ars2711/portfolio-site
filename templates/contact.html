@@ -1,0 +1,121 @@
+{% extends "base.html" %} {% block content %}
+<section class="py-20">
+  <div
+    class="container max-w-4xl mx-auto px-6 grid gap-12 md:grid-cols-[1fr,1.2fr] items-start"
+  >
+    <div class="space-y-6 text-slate-600 dark:text-slate-300">
+      <h1 class="text-3xl font-bold">{{ t('contact.title') }}</h1>
+      <p class="text-slate-600 dark:text-slate-400">
+        {{ t('contact.subtitle') }}
+      </p>
+      <div
+        class="bg-white border border-slate-200 rounded-xl p-6 space-y-3 shadow-sm dark:bg-slate-950/70 dark:border-slate-800"
+      >
+        <h2
+          class="text-sm uppercase tracking-widest text-slate-500 dark:text-slate-400"
+        >
+          {{ t('contact.conversation_title') }}
+        </h2>
+        <ul
+          class="list-disc list-inside text-sm text-slate-600 space-y-2 dark:text-slate-300"
+        >
+          {% for item in conversation_items %}
+          <li>{{ item | safe }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+
+    <div>
+      {% with messages = get_flashed_messages(with_categories=true) %} {% if
+      messages %}
+      <div class="space-y-2 mb-6">
+        {% for category, message in messages %}
+        <div
+          class="px-4 py-3 rounded-md text-sm {{ 'bg-emerald-500/10 text-emerald-700 border border-emerald-200 dark:text-emerald-300 dark:border-emerald-500/40' if category == 'success' else 'bg-rose-500/10 text-rose-700 border border-rose-200 dark:text-rose-300 dark:border-rose-500/40' }}"
+        >
+          {{ message }}
+        </div>
+        {% endfor %}
+      </div>
+      {% endif %} {% endwith %} {% if success_message %}
+      <div
+        class="bg-white border border-slate-200 rounded-xl p-5 mb-6 text-sm text-slate-600 shadow-sm dark:bg-slate-950/70 dark:border-slate-800 dark:text-slate-300"
+      >
+        <p class="font-semibold text-slate-900 mb-2 dark:text-slate-100">
+          {{ summary_title }}
+        </p>
+        <p>
+          <strong>{{ t('contact.summary_fields.name') }}:</strong> {{
+          success_message.name }}
+        </p>
+        <p>
+          <strong>{{ t('contact.summary_fields.email') }}:</strong> {{
+          success_message.email }}
+        </p>
+        <p>
+          <strong>{{ t('contact.summary_fields.message') }}:</strong> {{
+          success_message.message }}
+        </p>
+      </div>
+      {% endif %}
+
+      <form
+        action="{{ url_for('contact') }}"
+        method="post"
+        class="bg-white border border-slate-200 rounded-2xl p-6 space-y-6 shadow-md dark:bg-slate-950/70 dark:border-slate-800"
+        novalidate
+        data-sound-send="contact"
+      >
+        <div class="space-y-1">
+          <label for="name" class="text-sm text-slate-600 dark:text-slate-300"
+            >{{ t('contact.form.name_label') }}</label
+          >
+          <input
+            type="text"
+            id="name"
+            name="name"
+            class="w-full bg-white border border-slate-300 rounded-lg px-4 py-3 text-slate-700 shadow-sm focus:outline-none focus:ring-2 focus:ring-brand dark:bg-slate-900 dark:border-slate-800 dark:text-slate-200"
+            placeholder="{{ t('contact.form.name_placeholder') }}"
+            required
+          />
+        </div>
+        <div class="space-y-1">
+          <label for="email" class="text-sm text-slate-600 dark:text-slate-300"
+            >{{ t('contact.form.email_label') }}</label
+          >
+          <input
+            type="email"
+            id="email"
+            name="email"
+            class="w-full bg-white border border-slate-300 rounded-lg px-4 py-3 text-slate-700 shadow-sm focus:outline-none focus:ring-2 focus:ring-brand dark:bg-slate-900 dark:border-slate-800 dark:text-slate-200"
+            placeholder="{{ t('contact.form.email_placeholder') }}"
+            required
+          />
+        </div>
+        <div class="space-y-1">
+          <label
+            for="message"
+            class="text-sm text-slate-600 dark:text-slate-300"
+            >{{ t('contact.form.message_label') }}</label
+          >
+          <textarea
+            id="message"
+            name="message"
+            rows="5"
+            class="w-full bg-white border border-slate-300 rounded-lg px-4 py-3 text-slate-700 shadow-sm focus:outline-none focus:ring-2 focus:ring-brand dark:bg-slate-900 dark:border-slate-800 dark:text-slate-200"
+            placeholder="{{ t('contact.form.message_placeholder') }}"
+            required
+          ></textarea>
+        </div>
+        <button
+          type="submit"
+          class="bg-brand text-slate-950 px-6 py-3 rounded-md font-semibold hover:bg-brand/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand w-full"
+        >
+          {{ t('contact.form.submit') }}
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}

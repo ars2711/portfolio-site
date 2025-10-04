@@ -1,0 +1,48 @@
+{
+  "title": "Future Milestones",
+  "subtitle": "A living roadmap of experiments Arsalan is actively building.",
+  "beacons": [
+    {
+      "year": "2025",
+      "title": "Live Data Studio",
+      "description": "Launch a dashboard that streams GitHub commits, Spotify tracks, and build statuses into a single cinematic feed.",
+      "icon": "🎛️",
+      "tagline": "Prototype in progress"
+    },
+    {
+      "year": "2025",
+      "title": "AR Easter Egg",
+      "description": "Ship a phone-based AR layer that reveals hidden lore when scanning the business card or resume QR code.",
+      "icon": "🪄",
+      "tagline": "R&D"
+    },
+    {
+      "year": "2026",
+      "title": "Collaboration Room",
+      "description": "Stand up a multiplayer coding pit where recruiters can observe pair-programming rituals in real time.",
+      "icon": "🛰️",
+      "tagline": "Co-op build"
+    },
+    {
+      "year": "2026",
+      "title": "Story Mode Season 2",
+      "description": "Expand story mode with branching quests, adaptive music, and AI mentor quests tied to real projects.",
+      "icon": "🎮",
+      "tagline": "Writing scripts"
+    }
+  ],
+  "verses": [
+    {
+      "text": "Every prototype is a bridge between narrative and system.",
+      "reference": "Lore Codex 02"
+    },
+    {
+      "text": "Immersion scales when data has a heartbeat.",
+      "reference": "Lore Codex 06"
+    },
+    {
+      "text": "Collaboration should feel like improvisational jazz.",
+      "reference": "Lore Codex 12"
+    }
+  ]
+}

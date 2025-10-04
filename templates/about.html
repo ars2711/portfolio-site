@@ -1,0 +1,254 @@
+{% extends "base.html" %} {% block content %}
+<section class="relative overflow-hidden py-20">
+  <div
+    class="absolute inset-0 bg-gradient-to-b from-white via-slate-100 to-white dark:from-slate-950 dark:via-slate-900 dark:to-slate-950"
+  ></div>
+  <div class="container relative z-10 mx-auto max-w-6xl px-6">
+    <div class="grid gap-14 lg:grid-cols-[1.05fr_0.95fr] items-start">
+      <div class="space-y-6">
+        <p class="command-nav text-xs uppercase tracking-[0.3em] text-brand">
+          Immersive story mode
+        </p>
+        <h1
+          class="text-3xl md:text-5xl font-bold leading-tight text-slate-900 dark:text-slate-100"
+        >
+          {{ t('about.title', default='Arsalan\'s Journey') }}
+        </h1>
+        <p class="text-lg text-slate-600 dark:text-slate-300 max-w-xl">
+          {{ story_mode.intro or t('about.subtitle') }}
+        </p>
+        <div class="flex flex-wrap gap-4" data-explorer-only>
+          <button
+            type="button"
+            class="inline-flex items-center gap-2 rounded-full border border-brand/50 bg-brand/10 px-4 py-2 text-sm font-semibold uppercase tracking-[0.2em] text-brand transition hover:bg-brand/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60"
+            data-achievement-trigger="story_begins"
+          >
+            Start Story Mode
+            <span aria-hidden="true">▶</span>
+          </button>
+          <button
+            type="button"
+            class="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white/80 px-4 py-2 text-sm font-semibold uppercase tracking-[0.2em] text-slate-600 shadow-sm dark:border-slate-700 dark:bg-slate-900/70 dark:text-slate-200"
+            data-scroll-target="#timeline"
+          >
+            View classic timeline
+            <span aria-hidden="true">↓</span>
+          </button>
+        </div>
+      </div>
+      <aside
+        class="relative rounded-3xl border border-slate-200 bg-white/80 p-8 shadow-xl shadow-slate-200/60 dark:border-slate-800 dark:bg-slate-950/70 dark:shadow-slate-950/40 story-rich"
+      >
+        <div
+          class="absolute inset-x-6 top-6 h-20 rounded-full bg-gradient-to-r from-brand/20 via-transparent to-brand/20 blur-3xl"
+          aria-hidden="true"
+        ></div>
+        <h2
+          class="command-nav text-sm uppercase tracking-[0.3em] text-slate-500 dark:text-slate-400"
+        >
+          Lore log
+        </h2>
+        <p
+          class="mt-4 text-base text-slate-600 leading-relaxed dark:text-slate-300"
+          data-mentor-hook
+        >
+          AI Arsalan keeps a living codex of experiments, rituals, and
+          ambitions. Wondering what fuels each milestone? Pop open the mentor
+          console and ask anything — the answers draw from hand-crafted JSON
+          knowledge, not generic AI fluff.
+        </p>
+        <div
+          class="mt-6 flex flex-wrap gap-3 text-xs uppercase tracking-[0.3em] text-slate-400"
+        >
+          <span
+            class="inline-flex items-center gap-2 rounded-full border border-slate-300/60 px-3 py-1 dark:border-slate-700/80"
+            ><span aria-hidden="true">⬡</span>Playable narrative</span
+          >
+          <span
+            class="inline-flex items-center gap-2 rounded-full border border-slate-300/60 px-3 py-1 dark:border-slate-700/80"
+            ><span aria-hidden="true">★</span>Achievement unlocks</span
+          >
+          <span
+            class="inline-flex items-center gap-2 rounded-full border border-slate-300/60 px-3 py-1 dark:border-slate-700/80"
+            ><span aria-hidden="true">∞</span>AI Mentor ready</span
+          >
+        </div>
+      </aside>
+    </div>
+
+    <div
+      class="mt-16 grid gap-8 md:grid-cols-2 lg:grid-cols-3"
+      data-story-panels
+    >
+      {% for panel in story_mode.panels %}
+      <article
+        class="group relative overflow-hidden rounded-3xl border border-transparent bg-slate-900 text-slate-100 shadow-lg shadow-slate-900/50 transition hover:-translate-y-1 hover:shadow-2xl"
+        data-story-panel="{{ panel.id }}"
+        data-achievement="{{ panel.achievement or '' }}"
+      >
+        <div
+          class="absolute inset-0 bg-gradient-to-br from-brand/40 via-transparent to-brand/20 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+          aria-hidden="true"
+        ></div>
+        <div class="relative flex h-full flex-col justify-between p-8">
+          <div class="space-y-4">
+            <p
+              class="command-nav text-xs uppercase tracking-[0.35em] text-brand/80"
+            >
+              {{ panel.level or 'Level' }}
+            </p>
+            <h3 class="text-2xl font-semibold">{{ panel.title }}</h3>
+            <p class="text-sm text-slate-200/80">{{ panel.subtitle }}</p>
+            <p class="text-sm leading-relaxed text-slate-200/70">
+              {{ panel.copy }}
+            </p>
+          </div>
+          <div
+            class="mt-8 flex items-center justify-between text-xs uppercase tracking-[0.3em]"
+          >
+            <span
+              class="inline-flex items-center gap-2 rounded-full border border-brand/50 bg-brand/10 px-3 py-1 text-brand"
+              data-explorer-only
+            >
+              <span aria-hidden="true">{{ panel.emoji or '✦' }}</span>
+              {{ panel.milestone or 'Milestone' }}
+            </span>
+            <span class="command-nav text-slate-400" data-achievement-hint>
+              {{ panel.achievement_label or 'Unlock badge' }}
+            </span>
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+
+    <section
+      class="mt-24"
+      id="timeline"
+      aria-label="{{ t('about.timeline_aria') }}"
+    >
+      <div class="mb-10 flex items-center justify-between">
+        <div>
+          <h2 class="text-2xl font-semibold text-slate-900 dark:text-slate-100">
+            Classic timeline
+          </h2>
+          <p class="text-sm text-slate-600 dark:text-slate-400 max-w-2xl">
+            Anchor the narrative with concrete milestones. Pancake scroll
+            reveals unlocks and behind-the-scenes notes.
+          </p>
+        </div>
+        <button
+          type="button"
+          class="hidden md:inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white/70 px-4 py-2 text-xs font-semibold uppercase tracking-[0.3em] text-slate-600 shadow-sm dark:border-slate-700 dark:bg-slate-900/70 dark:text-slate-200"
+          data-scroll-target="[data-story-panels]"
+        >
+          Back to story panels
+        </button>
+      </div>
+      <ol class="relative border-l border-slate-200 pl-6 dark:border-slate-800">
+        {% for entry in timeline %}
+        <li class="timeline-entry py-8" data-year="{{ entry.year }}">
+          <div
+            class="absolute left-[-0.6rem] mt-2 flex h-4 w-4 items-center justify-center rounded-full border border-brand bg-brand/50"
+          ></div>
+          <div
+            class="rounded-2xl border border-slate-200 bg-white/80 p-6 shadow-md shadow-slate-200/50 dark:border-slate-800 dark:bg-slate-950/70 dark:shadow-slate-950/30"
+          >
+            <p
+              class="command-nav text-xs uppercase tracking-[0.3em] text-brand"
+            >
+              {{ entry.year }}
+            </p>
+            <h3
+              class="mt-2 text-xl font-semibold text-slate-900 dark:text-slate-100"
+            >
+              {{ entry.title }}
+            </h3>
+            <p class="mt-3 text-slate-600 dark:text-slate-300">
+              {{ entry.description }}
+            </p>
+          </div>
+        </li>
+        {% endfor %}
+      </ol>
+    </section>
+
+    <section
+      class="mt-24 rounded-3xl border border-slate-200 bg-white/80 p-10 shadow-xl shadow-slate-200/50 dark:border-slate-800 dark:bg-slate-950/70 dark:shadow-slate-950/40"
+      id="vision"
+    >
+      <div
+        class="flex flex-col gap-8 lg:flex-row lg:items-start lg:justify-between"
+      >
+        <div class="max-w-xl space-y-4">
+          <p class="command-nav text-xs uppercase tracking-[0.3em] text-brand">
+            Future timeline
+          </p>
+          <h2 class="text-3xl font-semibold text-slate-900 dark:text-slate-100">
+            {{ future_vision.title }}
+          </h2>
+          <p class="text-base text-slate-600 dark:text-slate-300">
+            {{ future_vision.subtitle }}
+          </p>
+          <div
+            class="grid gap-4 text-sm text-slate-500 dark:text-slate-400"
+            data-explorer-only
+          >
+            {% for verse in future_vision.verses %}
+            <blockquote
+              class="rounded-2xl border border-slate-200 bg-white/60 p-4 shadow-sm dark:border-slate-700 dark:bg-slate-900/60"
+            >
+              <p class="italic">“{{ verse.text }}”</p>
+              <footer
+                class="mt-2 text-xs uppercase tracking-[0.3em] text-slate-400"
+              >
+                {{ verse.reference }}
+              </footer>
+            </blockquote>
+            {% endfor %}
+          </div>
+        </div>
+        <div class="grid flex-1 gap-6 md:grid-cols-2" data-vision-grid>
+          {% for beacon in future_vision.beacons %}
+          <article
+            class="relative overflow-hidden rounded-2xl border border-brand/20 bg-brand/5 p-6 shadow-lg shadow-brand/10 transition hover:-translate-y-1 hover:shadow-brand/30"
+            data-vision-card
+          >
+            <div
+              class="absolute inset-0 bg-gradient-to-br from-brand/10 via-transparent to-brand/10 opacity-0 transition-opacity duration-300 hover:opacity-100"
+              aria-hidden="true"
+            ></div>
+            <div class="relative space-y-4">
+              <span
+                class="command-nav text-xs uppercase tracking-[0.35em] text-brand/70"
+                >{{ beacon.year }}</span
+              >
+              <h3
+                class="text-lg font-semibold text-slate-900 dark:text-slate-100"
+              >
+                {{ beacon.title }}
+              </h3>
+              <p class="text-sm text-slate-600 dark:text-slate-300">
+                {{ beacon.description }}
+              </p>
+              <div
+                class="flex items-center gap-2 text-xs uppercase tracking-[0.3em] text-brand/70"
+                data-explorer-only
+              >
+                <span aria-hidden="true">{{ beacon.icon or '✶' }}</span>
+                {{ beacon.tagline or 'In progress' }}
+              </div>
+            </div>
+          </article>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+  </div>
+</section>
+{% endblock %} {% block extra_scripts %}
+<script
+  src="{{ url_for('static', filename='js/story-mode.js') }}"
+  defer
+></script>
+{% endblock %}

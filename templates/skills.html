@@ -1,0 +1,89 @@
+{% extends "base.html" %} {% block content %}
+<section class="py-20">
+  <div class="container max-w-5xl mx-auto px-6">
+    <header
+      class="flex flex-col md:flex-row md:items-center md:justify-between gap-6 mb-12"
+    >
+      <div>
+        <h1 class="text-3xl font-bold">{{ t('skills.title') }}</h1>
+        <p class="text-slate-600 max-w-xl dark:text-slate-400">
+          {{ t('skills.subtitle') }}
+        </p>
+      </div>
+      <div
+        class="inline-flex items-center gap-3"
+        role="group"
+        aria-label="{{ t('skills.toggle.aria') }}"
+      >
+        <span class="text-sm text-slate-500 dark:text-slate-400"
+          >{{ t('skills.toggle.label') }}</span
+        >
+        <button
+          type="button"
+          class="toggle-mode inline-flex items-center gap-2 rounded-md px-4 py-2 text-sm font-semibold shadow-sm transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40 bg-brand text-slate-950 border border-transparent hover:bg-brand/90"
+          data-mode="bars"
+          data-active-classes="bg-brand text-slate-950 border-transparent hover:bg-brand/90"
+          data-inactive-classes="border border-slate-300 bg-white/80 text-slate-700 hover:bg-slate-200 dark:border-slate-700 dark:bg-slate-900/70 dark:text-slate-200 dark:hover:bg-slate-800"
+          aria-pressed="true"
+        >
+          {{ t('skills.toggle.bars') }}
+        </button>
+        <button
+          type="button"
+          class="toggle-mode inline-flex items-center gap-2 rounded-md px-4 py-2 text-sm font-semibold shadow-sm transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40 border border-slate-300 bg-white/80 text-slate-700 hover:bg-slate-200 dark:border-slate-700 dark:bg-slate-900/70 dark:text-slate-200 dark:hover:bg-slate-800"
+          data-mode="demos"
+          data-active-classes="bg-brand text-slate-950 border-transparent hover:bg-brand/90"
+          data-inactive-classes="border border-slate-300 bg-white/80 text-slate-700 hover:bg-slate-200 dark:border-slate-700 dark:bg-slate-900/70 dark:text-slate-200 dark:hover:bg-slate-800"
+          aria-pressed="false"
+        >
+          {{ t('skills.toggle.demos') }}
+        </button>
+      </div>
+    </header>
+
+    <div id="skills-container" data-view="bars" class="grid gap-10">
+      {% for group in skill_groups %}
+      <section class="space-y-4">
+        <header>
+          <h2 class="text-2xl font-semibold">{{ group.title }}</h2>
+        </header>
+        <div class="space-y-4">
+          {% for skill in group.skills %}
+          <article
+            class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm dark:bg-slate-950/70 dark:border-slate-800"
+            data-skill="{{ skill.name }}"
+          >
+            <div class="flex items-center justify-between mb-2">
+              <h3
+                class="text-lg font-medium text-slate-900 dark:text-slate-100"
+              >
+                {{ skill.name }}
+              </h3>
+              <span class="text-sm text-slate-500 dark:text-slate-400"
+                >{{ skill.level }}%</span
+              >
+            </div>
+            <div
+              class="bars-view h-2 w-full rounded-full overflow-hidden bg-slate-200 dark:bg-slate-800"
+            >
+              <div
+                class="h-full bg-brand"
+                style="width: {{ skill.level }}%"
+                aria-hidden="true"
+              ></div>
+            </div>
+            <div
+              class="demos-view hidden mt-4 text-sm text-slate-600 dark:text-slate-200"
+              aria-hidden="true"
+            >
+              {{ skill.demo | safe }}
+            </div>
+          </article>
+          {% endfor %}
+        </div>
+      </section>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

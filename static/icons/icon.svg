@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title">
+  <title>Arsalan Afzal monogram</title>
+  <defs>
+    <linearGradient id="grad" x1="0%" x2="100%" y1="0%" y2="100%">
+      <stop offset="0%" stop-color="#14b8a6" />
+      <stop offset="100%" stop-color="#0ea5e9" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="120" fill="#0b1120" />
+  <circle cx="256" cy="256" r="188" fill="url(#grad)" opacity="0.16" />
+  <path fill="none" stroke="#14b8a6" stroke-width="28" stroke-linecap="round" stroke-linejoin="round" d="M180 352l76-192 76 192m-30-78h-92" />
+</svg>

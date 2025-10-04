@@ -1,0 +1,748 @@
+{
+  "en": {
+    "locales": {
+      "en": "English",
+      "es": "Español"
+    },
+    "app": {
+      "default_title": "Arsalan Afzal — Portfolio",
+      "default_description": "Arsalan Afzal is a creative technologist crafting hybrid experiences across web, 3D, and storytelling.",
+      "site_name": "Arsalan Afzal Portfolio",
+      "brand": "Arsalan.dev",
+      "skip_to_main": "Skip to main content",
+      "footer": {
+        "note": "Arsalan Afzal. Crafted with care and curiosity.",
+        "links": {
+          "github": "GitHub",
+          "linkedin": "LinkedIn",
+          "email": "Email"
+        }
+      }
+    },
+    "controls": {
+      "sound": "Sound",
+      "sound_toggle_label": "Toggle interface sounds",
+      "sound_enable": "Enable interface sounds",
+      "sound_disable": "Disable interface sounds",
+      "theme": "Theme",
+      "theme_toggle_label": "Toggle dark mode",
+      "theme_label_light": "Switch to light mode",
+      "theme_label_dark": "Switch to dark mode",
+      "terminal": "Terminal",
+      "language_label": "Language",
+      "language_aria": "Language selector"
+    },
+    "terminal": {
+      "title": "Arsalan Terminal",
+      "close": "Close terminal",
+      "helper": "Type <code class=\"text-brand\">help</code> for commands. Toggle with ` key.",
+      "placeholder": "Enter command",
+      "submit": "Run"
+    },
+    "game": {
+      "title": "Arcade Mode",
+      "congrats": "Congrats, you unlocked Arsalan’s hidden skills!",
+      "play_again": "Play again",
+      "close": "Close",
+      "instructions": "Use arrow keys or WASD to navigate. Collect the light orbs, avoid the shadows."
+    },
+    "nav": {
+      "home": "Home",
+      "about": "About",
+      "skills": "Skills",
+      "projects": "Projects",
+      "stats": "Impact Stats",
+      "resume": "Resume",
+      "contact": "Contact"
+    },
+    "home": {
+      "hero": {
+        "kicker": "Creative Technologist",
+        "title": "Arsalan Afzal crafts hybrid experiences where storytelling meets code.",
+        "subtitle": "From immersive 3D moments to resilient backend systems, Arsalan helps teams ship memorable, measurable impact.",
+        "primary_cta": "View Projects",
+        "secondary_cta": "Request a Chat",
+        "tertiary_cta": "Explore live stats",
+        "resume_cta": "Download resume"
+      },
+      "featured": {
+        "heading": "Featured Work",
+        "tagline": "Curated previews — explore the full stories in the projects gallery.",
+        "cta": "See all",
+        "link_label": "Dive deeper",
+        "empty": "Featured projects coming soon. Check back shortly!"
+      },
+      "insights": {
+        "heading": "What makes working together different",
+        "items": [
+          {
+            "title": "Systems thinking with craft",
+            "description": "Arsalan zooms out to align business outcomes, then zooms in to polish the micro-interactions that make experiences memorable."
+          },
+          {
+            "title": "Technical empathy",
+            "description": "Comfortable bridging designers, PMs, and engineers — ensuring conversations stay human while architectures stay scalable."
+          },
+          {
+            "title": "Playful experimentation",
+            "description": "Whether prototyping with WebGL or orchestrating AI agents, Arsalan keeps curiosity at the center of delivery."
+          }
+        ]
+      }
+    },
+    "about": {
+      "title": "Arsalan's Journey",
+      "subtitle": "An interactive timeline capturing the milestones, pivots, and playful experiments that shaped Arsalan's craft.",
+      "timeline_aria": "Career timeline",
+      "timeline": {
+        "2018": {
+          "title": "Hello World",
+          "description": "Began coding journey with Python scripts and open-source curiosity."
+        },
+        "2020": {
+          "title": "Full-Stack Foundations",
+          "description": "Built first production web app, discovering a love for user-centric design."
+        },
+        "2022": {
+          "title": "Immersive Storytelling",
+          "description": "Experimented with WebGL and Three.js to craft interactive narratives."
+        },
+        "2024": {
+          "title": "Human + AI Collaboration",
+          "description": "Explored AI-assisted creativity, leading teams to ship augmented experiences."
+        },
+        "2025": {
+          "title": "Beyond the Resume",
+          "description": "Designing playful, informative spaces to invite deeper conversations with recruiters."
+        }
+      }
+    },
+    "skills": {
+      "title": "Skills & Superpowers",
+      "subtitle": "Explore Arsalan's toolbelt across code, collaboration, and creativity. Toggle between proficiency bars and interactive demos.",
+      "toggle": {
+        "label": "View mode",
+        "bars": "Skill Bars",
+        "demos": "Interactive Demos",
+        "aria": "Skill view toggle"
+      },
+      "categories": {
+        "frontend": "Frontend",
+        "backend": "Backend",
+        "tools": "Tools",
+        "soft": "Soft Skills"
+      },
+      "demos": {
+        "react": "<div class='demo-card'>Hook-based state management</div>",
+        "tailwind": "<div class='pulse'>Utility-first design flow</div>",
+        "three": "<canvas class='mini-three'></canvas>",
+        "flask": "<code>app.route('/api')</code>",
+        "fastapi": "<code>@router.get('/')</code>",
+        "postgres": "<code>SELECT * FROM impact;</code>",
+        "docker": "<code>docker compose up</code>",
+        "gh_actions": "<code>name: CI Pipeline</code>",
+        "figma": "<div class='figma-demo'>Auto-layout flow</div>",
+        "leadership": "<blockquote>Guided multi-disciplinary squads</blockquote>",
+        "storytelling": "<blockquote>Translating metrics to impact</blockquote>",
+        "mentorship": "<blockquote>Growing junior engineers</blockquote>"
+      }
+    },
+    "projects_page": {
+      "title": "Projects",
+      "subtitle": "A hybrid mix of production work, experimental prototypes, and narrative-driven experiences.",
+      "view_case_study": "View case study",
+      "empty": "Projects are being curated. Please check back soon!"
+    },
+    "project_detail": {
+      "back_link": "← Back to projects",
+      "narrative_heading": "Project Narrative",
+      "narrative_fallback": "This case study is still in progress. Check back soon for storyboards, metrics, and behind-the-scenes learnings!",
+      "links_heading": "Links",
+      "links": {
+        "github": "GitHub Repository",
+        "demo": "Live Demo"
+      },
+      "preview_button": "Launch Preview",
+      "preview_title": "Project Preview",
+      "close_preview": "Close preview"
+    },
+    "contact": {
+      "title": "Let's build something resonant",
+      "subtitle": "Drop a note through the chatbot-style form. Arsalan will respond within 48 hours with next steps or resources.",
+      "conversation_title": "Conversation Starters",
+      "conversation_items": [
+        "\"Looking for a lead to build an immersive launch experience.\"",
+        "\"Need help turning product metrics into a living dashboard.\"",
+        "\"Curious about how 3D storytelling can elevate our pitch.\""
+      ],
+      "summary_title": "Message Summary",
+      "summary_fields": {
+        "name": "Name",
+        "email": "Email",
+        "message": "Message"
+      },
+      "form": {
+        "name_label": "What's your name?",
+        "name_placeholder": "Type your name",
+        "email_label": "How can Arsalan reach you?",
+        "email_placeholder": "your@email.com",
+        "message_label": "What should we collaborate on?",
+        "message_placeholder": "Tell the story, drop the dream, or start with a question.",
+        "submit": "Send message"
+      },
+      "flash": {
+        "error": "Please complete all fields before submitting.",
+        "success": "Thanks for reaching out! Arsalan will get back to you shortly."
+      }
+    },
+    "stats": {
+      "title": "Impact pulse & GitHub telemetry",
+      "subtitle": "A living dashboard that blends platform metrics with real-world delivery signals.",
+      "meta_description": "GitHub activity, velocity metrics, and language mix for Arsalan Afzal.",
+      "refresh": "Refresh data",
+      "refreshed": "Last updated",
+      "recent_note": "Measured over the last 90 days.",
+      "totals": {
+        "repos": "Public repos",
+        "stars": "Stars earned",
+        "followers": "Followers",
+        "recent": "Active repos (90d)"
+      },
+      "impact": {
+        "title": "Signals beyond commits",
+        "items": [
+          {
+            "label": "Experiment velocity",
+            "value": "40+ launches/year",
+            "description": "Rapid prototyping cadence pairing research sprints with live experiments."
+          },
+          {
+            "label": "Team multiplier",
+            "value": "5 squads mentored",
+            "description": "Led cross-functional pods spanning design, data, and engineering."
+          },
+          {
+            "label": "Story-driven outcomes",
+            "value": "$12M revenue influenced",
+            "description": "Narrative-driven product launches that unlocked measurable growth."
+          }
+        ]
+      },
+      "languages": {
+        "title": "Language mix",
+        "description": "Primary languages across active repositories."
+      },
+      "top_repos": {
+        "title": "Spotlight repositories",
+        "description": "High-signal projects demonstrating engineering craft and storytelling.",
+        "cta": "Open repository"
+      },
+      "fallback": {
+        "title": "Offline snapshot",
+        "description": "Live GitHub stats may be limited due to API rate limits. Displaying cached view instead."
+      }
+    },
+    "resume": {
+      "title": "Resume & career highlights",
+      "subtitle": "A quick read on Arsalan's leadership, engineering craft, and storytelling work.",
+      "meta_description": "Download Arsalan Afzal's resume and explore experience, education, and recognition.",
+      "download": "Download PDF",
+      "download_aria": "Download Arsalan's resume as PDF",
+      "missing": "Resume PDF is being refreshed. Check back shortly!",
+      "sections": {
+        "experience": {
+          "title": "Experience",
+          "items": [
+            {
+              "role": "Principal Creative Technologist",
+              "company": "Storywave Studio (Remote)",
+              "period": "2022 — Present",
+              "points": [
+                "Designed and shipped narrative-driven product launches that blended realtime 3D, AI-assisted workflows, and data storytelling.",
+                "Prototyped measurement frameworks translating engagement signals into business outcomes within 6-week cycles.",
+                "Mentored squads of designers and engineers on inclusive, accessible digital experiences."
+              ]
+            },
+            {
+              "role": "Senior Full-Stack Engineer",
+              "company": "Metric Labs",
+              "period": "2019 — 2022",
+              "points": [
+                "Led cross-functional pod modernising analytics platform with micro frontends and event-driven APIs.",
+                "Improved deployment cadence from quarterly to weekly via CI/CD and automated QA tooling.",
+                "Partnered with GTM teams to translate product telemetry into interactive storytelling dashboards."
+              ]
+            }
+          ]
+        },
+        "education": {
+          "title": "Education",
+          "items": [
+            {
+              "degree": "B.S. Human Centered Computing",
+              "institution": "Georgia Institute of Technology",
+              "period": "2014 — 2018"
+            }
+          ]
+        },
+        "recognition": {
+          "title": "Recognition",
+          "items": [
+            "Webby Awards — Experimental & Innovation (Finalist)",
+            "SXSW Innovation Awards — Immersive Experiences (Shortlist)",
+            "Github Stars Program — Community Nominee"
+          ]
+        },
+        "toolkit": {
+          "title": "Toolkit",
+          "items": [
+            "Full-stack product strategy",
+            "Story-driven experimentation",
+            "Design systems leadership",
+            "Realtime & 3D prototyping"
+          ]
+        }
+      },
+      "cta": {
+        "title": "Need a tailored version?",
+        "description": "Reach out via the contact form and Arsalan will share a curated case study reel tailored to your industry."
+      }
+    },
+    "easter": {
+      "kicker": "✨ Secret handshake unlocked",
+      "title": "Thanks for following the curiosity trail.",
+      "body": "Recruiters who discover this page get early access to Arsalan's freshest prototypes. Drop a note via the contact form with the subject line <span class=\"text-brand font-semibold\">\"terminal love\"</span> and you'll receive a bespoke walkthrough.",
+      "meta": "A playful easter egg for the curious recruiter.",
+      "cta": "Back to Home",
+      "chatbot": {
+        "title": "Meet Lumi, the narrative loom",
+        "intro": "Lumi is a playful AI muse that weaves Arsalan's experiments into quick storytelling threads. Ask anything about projects, process, or collaboration rituals.",
+        "placeholder": "Type your question...",
+        "input_label": "Chat prompt",
+        "send": "Send",
+        "empty": "Tell Lumi what you'd like to explore.",
+        "typing": "Lumi is weaving a reply...",
+        "fallback": "Lumi is still learning that story. Try asking about projects, experiments, or collaboration.",
+        "suggestions_label": "Or spark a prompt",
+        "suggestions": [
+          {
+            "label": "How does Arsalan prototype?",
+            "message": "How do you approach rapid prototyping for immersive ideas?"
+          },
+          {
+            "label": "Collaboration rituals",
+            "message": "What rituals keep cross-functional teams aligned?"
+          },
+          {
+            "label": "Impact metrics",
+            "message": "Which metrics prove a story-driven launch is working?"
+          }
+        ],
+        "responses": [
+          {
+            "keywords": ["prototype", "prototyping", "experiment", "rapid"],
+            "reply": "Rapid prototypes start with a question or emotion, not a feature list. Arsalan builds a sensory moment within 2 days, shares it with stakeholders, and then layers in instrumentation so the next iteration is guided by real signals."
+          },
+          {
+            "keywords": ["team", "collaboration", "ritual"],
+            "reply": "Weekly story circles keep squads aligned: everyone brings a datapoint, an anecdote, and a risk. From there Arsalan maps experiments to the broader narrative so every sprint feels cohesive."
+          },
+          {
+            "keywords": ["metric", "impact", "success", "measure"],
+            "reply": "Impact gets tracked across three lanes: engagement depth (time in experience, scroll velocity), narrative resonance (highlight reels, qualitative notes), and revenue signal (conversion or pipeline acceleration)."
+          },
+          {
+            "keywords": ["ai", "llm", "automation"],
+            "reply": "AI copilots stay in the loop, not in charge. Lumi helps draft narrative arcs or turn telemetry into insight prompts, while Arsalan curates the final story for accuracy and warmth."
+          }
+        ]
+      }
+    },
+    "not_found": {
+      "kicker": "404",
+      "title": "Page temporarily offline for coffee.",
+      "body": "The page you're seeking might have hopped into another branch. Try heading back to the homepage or exploring the project gallery.",
+      "home": "Return home",
+      "projects": "Browse projects"
+    },
+    "offline": {
+      "title": "You're exploring offline",
+      "message": "Lumi cached a lightweight version of the portfolio so you can keep reviewing highlights. Reconnect to unlock live stats and interactive prototypes.",
+      "cta": "Retry connection",
+      "meta": "Offline fallback page for Arsalan Afzal's portfolio."
+    }
+  },
+  "es": {
+    "locales": {
+      "en": "Inglés",
+      "es": "Español"
+    },
+    "app": {
+      "default_title": "Arsalan Afzal — Portafolio",
+      "default_description": "Arsalan Afzal es un tecnólogo creativo que diseña experiencias híbridas entre la web, el 3D y la narración.",
+      "site_name": "Portafolio de Arsalan Afzal",
+      "brand": "Arsalan.dev",
+      "skip_to_main": "Ir al contenido principal",
+      "footer": {
+        "note": "Arsalan Afzal. Creado con cuidado y curiosidad.",
+        "links": {
+          "github": "GitHub",
+          "linkedin": "LinkedIn",
+          "email": "Correo"
+        }
+      }
+    },
+    "controls": {
+      "sound": "Sonido",
+      "sound_toggle_label": "Activar o desactivar sonidos de la interfaz",
+      "sound_enable": "Activar sonidos de la interfaz",
+      "sound_disable": "Desactivar sonidos de la interfaz",
+      "theme": "Tema",
+      "theme_toggle_label": "Cambiar modo oscuro",
+      "theme_label_light": "Cambiar a modo claro",
+      "theme_label_dark": "Cambiar a modo oscuro",
+      "terminal": "Terminal",
+      "language_label": "Idioma",
+      "language_aria": "Selector de idioma"
+    },
+    "terminal": {
+      "title": "Terminal de Arsalan",
+      "close": "Cerrar terminal",
+      "helper": "Escribe <code class=\"text-brand\">help</code> para ver los comandos. Alterna con la tecla `.",
+      "placeholder": "Ingresa un comando",
+      "submit": "Ejecutar"
+    },
+    "game": {
+      "title": "Modo Arcade",
+      "congrats": "¡Felicidades, desbloqueaste las habilidades ocultas de Arsalan!",
+      "play_again": "Jugar de nuevo",
+      "close": "Cerrar",
+      "instructions": "Usa las flechas o WASD para moverte. Reúne las esferas de luz y evita las sombras."
+    },
+    "nav": {
+      "home": "Inicio",
+      "about": "Historia",
+      "skills": "Habilidades",
+      "projects": "Proyectos",
+      "stats": "Indicadores",
+      "resume": "Currículum",
+      "contact": "Contacto"
+    },
+    "home": {
+      "hero": {
+        "kicker": "Tecnólogo creativo",
+        "title": "Arsalan Afzal diseña experiencias híbridas donde la narración se encuentra con el código.",
+        "subtitle": "Desde momentos 3D inmersivos hasta sistemas backend resilientes, Arsalan ayuda a los equipos a entregar impacto memorable y medible.",
+        "primary_cta": "Ver proyectos",
+        "secondary_cta": "Solicitar una charla",
+        "tertiary_cta": "Explorar métricas",
+        "resume_cta": "Descargar CV"
+      },
+      "featured": {
+        "heading": "Trabajo destacado",
+        "tagline": "Una selección curada: explora las historias completas en la galería de proyectos.",
+        "cta": "Ver todos",
+        "link_label": "Profundizar",
+        "empty": "Pronto habrá proyectos destacados. ¡Vuelve en breve!"
+      },
+      "insights": {
+        "heading": "Qué hace diferente trabajar juntos",
+        "items": [
+          {
+            "title": "Pensamiento sistémico con detalle",
+            "description": "Arsalan amplía la vista para alinear los objetivos y luego se acerca para pulir las micro-interacciones que hacen memorables las experiencias."
+          },
+          {
+            "title": "Empatía técnica",
+            "description": "Cómodo conectando diseñadores, PMs e ingenieros; mantiene las conversaciones humanas mientras la arquitectura sigue siendo escalable."
+          },
+          {
+            "title": "Experimentación lúdica",
+            "description": "Ya sea prototipando con WebGL u orquestando agentes de IA, Arsalan mantiene la curiosidad en el centro de la entrega."
+          }
+        ]
+      }
+    },
+    "about": {
+      "title": "La trayectoria de Arsalan",
+      "subtitle": "Una línea de tiempo interactiva que reúne hitos, giros e inventos lúdicos que moldearon su oficio.",
+      "timeline_aria": "Línea de tiempo profesional",
+      "timeline": {
+        "2018": {
+          "title": "Hola mundo",
+          "description": "Inició su camino en código con scripts de Python y curiosidad por el open source."
+        },
+        "2020": {
+          "title": "Bases full-stack",
+          "description": "Construyó su primera aplicación web en producción y descubrió su gusto por el diseño centrado en las personas."
+        },
+        "2022": {
+          "title": "Narrativas inmersivas",
+          "description": "Experimentó con WebGL y Three.js para crear historias interactivas."
+        },
+        "2024": {
+          "title": "Colaboración humana + IA",
+          "description": "Exploró la creatividad asistida por IA, liderando equipos para lanzar experiencias aumentadas."
+        },
+        "2025": {
+          "title": "Más allá del currículum",
+          "description": "Diseña espacios lúdicos e informativos para invitar a conversaciones profundas con reclutadores."
+        }
+      }
+    },
+    "skills": {
+      "title": "Habilidades y superpoderes",
+      "subtitle": "Explora el cinturón de herramientas de Arsalan en código, colaboración y creatividad. Alterna entre barras de dominio y demos interactivas.",
+      "toggle": {
+        "label": "Vista",
+        "bars": "Barras de habilidades",
+        "demos": "Demos interactivas",
+        "aria": "Alternar vista de habilidades"
+      },
+      "categories": {
+        "frontend": "Frontend",
+        "backend": "Backend",
+        "tools": "Herramientas",
+        "soft": "Habilidades humanas"
+      },
+      "demos": {
+        "react": "<div class='demo-card'>Gestión de estado con hooks</div>",
+        "tailwind": "<div class='pulse'>Flujo de diseño con utilidades</div>",
+        "three": "<canvas class='mini-three'></canvas>",
+        "flask": "<code>app.route('/api')</code>",
+        "fastapi": "<code>@router.get('/')</code>",
+        "postgres": "<code>SELECT * FROM impact;</code>",
+        "docker": "<code>docker compose up</code>",
+        "gh_actions": "<code>name: CI Pipeline</code>",
+        "figma": "<div class='figma-demo'>Flujo de auto-layout</div>",
+        "leadership": "<blockquote>Guió escuadras multidisciplinares</blockquote>",
+        "storytelling": "<blockquote>Transformando métricas en impacto</blockquote>",
+        "mentorship": "<blockquote>Acompañando a ingenieros junior</blockquote>"
+      }
+    },
+    "projects_page": {
+      "title": "Proyectos",
+      "subtitle": "Una mezcla de trabajo en producción, prototipos experimentales y experiencias narrativas.",
+      "view_case_study": "Ver estudio de caso",
+      "empty": "Los proyectos se están curando. ¡Vuelve pronto!"
+    },
+    "project_detail": {
+      "back_link": "← Volver a proyectos",
+      "narrative_heading": "Narrativa del proyecto",
+      "narrative_fallback": "Este caso de estudio aún está en progreso. Vuelve pronto para ver storyboards, métricas y aprendizajes detrás de escena.",
+      "links_heading": "Enlaces",
+      "links": {
+        "github": "Repositorio en GitHub",
+        "demo": "Demo en vivo"
+      },
+      "preview_button": "Abrir vista previa",
+      "preview_title": "Vista previa del proyecto",
+      "close_preview": "Cerrar vista previa"
+    },
+    "contact": {
+      "title": "Construyamos algo que resuene",
+      "subtitle": "Deja una nota en el formulario estilo chatbot. Arsalan responderá en 48 horas con los siguientes pasos o recursos.",
+      "conversation_title": "Frases para iniciar",
+      "conversation_items": [
+        "\"Buscamos a alguien que lidere una experiencia de lanzamiento inmersiva.\"",
+        "\"Necesitamos convertir métricas de producto en un dashboard vivo.\"",
+        "\"Queremos saber cómo la narrativa 3D puede elevar nuestro pitch.\""
+      ],
+      "summary_title": "Resumen del mensaje",
+      "summary_fields": {
+        "name": "Nombre",
+        "email": "Correo",
+        "message": "Mensaje"
+      },
+      "form": {
+        "name_label": "¿Cómo te llamas?",
+        "name_placeholder": "Escribe tu nombre",
+        "email_label": "¿Cómo puede contactarte Arsalan?",
+        "email_placeholder": "tu@email.com",
+        "message_label": "¿En qué deberíamos colaborar?",
+        "message_placeholder": "Cuenta la historia, comparte el sueño o empieza con una pregunta.",
+        "submit": "Enviar mensaje"
+      },
+      "flash": {
+        "error": "Completa todos los campos antes de enviar.",
+        "success": "¡Gracias por escribir! Arsalan te responderá muy pronto."
+      }
+    },
+    "easter": {
+      "kicker": "✨ Secreto desbloqueado",
+      "title": "Gracias por seguir el camino de la curiosidad.",
+      "body": "Los reclutadores que llegan a esta página reciben acceso anticipado a los prototipos más recientes de Arsalan. Envía una nota con el asunto <span class=\"text-brand font-semibold\">\"terminal love\"</span> y recibirás un recorrido personalizado.",
+      "meta": "Un huevo de pascua lúdico para la recruiter curiosa.",
+      "cta": "Volver al inicio",
+      "chatbot": {
+        "title": "Conoce a Lumi, la tejedora narrativa",
+        "intro": "Lumi es una musa IA lúdica que entrelaza los experimentos de Arsalan en hilos rápidos. Pregunta sobre proyectos, procesos o rituales de colaboración.",
+        "placeholder": "Escribe tu pregunta...",
+        "input_label": "Mensaje para Lumi",
+        "send": "Enviar",
+        "empty": "Cuéntale a Lumi qué quieres explorar.",
+        "typing": "Lumi está tejiendo una respuesta...",
+        "fallback": "Lumi aún está aprendiendo esa historia. Pregunta sobre proyectos, experimentos o colaboración.",
+        "suggestions_label": "O usa una chispa",
+        "suggestions": [
+          {
+            "label": "¿Cómo prototipa Arsalan?",
+            "message": "¿Cómo abordas el prototipado rápido para ideas inmersivas?"
+          },
+          {
+            "label": "Rituales de colaboración",
+            "message": "¿Qué rituales mantienen alineados a los equipos multidisciplinarios?"
+          },
+          {
+            "label": "Métricas de impacto",
+            "message": "¿Qué métricas demuestran que un lanzamiento guiado por narrativa funciona?"
+          }
+        ],
+        "responses": [
+          {
+            "keywords": ["prototipo", "prototipado", "experimento", "rápido"],
+            "reply": "Los prototipos rápidos comienzan con una pregunta o emoción, no con una lista de features. Arsalan crea un momento sensorial en 2 días, lo comparte con el equipo y después añade instrumentación para que la siguiente iteración se guíe por señales reales."
+          },
+          {
+            "keywords": ["equipo", "colaboración", "ritual"],
+            "reply": "Los círculos de historia semanales mantienen a las escuadras alineadas: cada persona trae un dato, una anécdota y un riesgo. Así Arsalan mapea los experimentos al relato mayor y cada sprint se siente coherente."
+          },
+          {
+            "keywords": ["métrica", "impacto", "éxito", "medir"],
+            "reply": "El impacto se mide en tres pistas: profundidad de interacción (tiempo en experiencia, velocidad de scroll), resonancia narrativa (clips destacados, notas cualitativas) y señal de negocio (conversión o pipeline)."
+          },
+          {
+            "keywords": ["ia", "llm", "automatización"],
+            "reply": "Las IA copilotos se mantienen en el circuito, no al mando. Lumi ayuda a bocetar arcos narrativos o convertir telemetría en prompts, mientras Arsalan curas el relato final para mantener precisión y calidez."
+          }
+        ]
+      }
+    },
+    "not_found": {
+      "kicker": "404",
+      "title": "Página en pausa para un café.",
+      "body": "La página que buscas quizá saltó a otra rama. Intenta regresar al inicio o explorar la galería de proyectos.",
+      "home": "Regresar al inicio",
+      "projects": "Explorar proyectos"
+    },
+    "offline": {
+      "title": "Estás navegando sin conexión",
+      "message": "Lumi guardó una versión ligera del portafolio para que sigas revisando los destacados. Vuelve a conectarte para desbloquear métricas en vivo y prototipos interactivos.",
+      "cta": "Reintentar conexión",
+      "meta": "Vista sin conexión del portafolio de Arsalan Afzal."
+    },
+    "stats": {
+      "title": "Pulso de impacto y telemetría GitHub",
+      "subtitle": "Un tablero vivo que combina métricas de plataforma con señales reales de entrega.",
+      "meta_description": "Actividad en GitHub, métricas de velocidad y mezcla de lenguajes de Arsalan Afzal.",
+      "refresh": "Actualizar datos",
+      "refreshed": "Última actualización",
+      "recent_note": "Medido durante los últimos 90 días.",
+      "totals": {
+        "repos": "Repos públicos",
+        "stars": "Estrellas recibidas",
+        "followers": "Seguidores",
+        "recent": "Repos activos (90d)"
+      },
+      "impact": {
+        "title": "Señales más allá de los commits",
+        "items": [
+          {
+            "label": "Velocidad de experimentos",
+            "value": "40+ lanzamientos/año",
+            "description": "Ritmo rápido de prototipos que une investigación y experimentos en vivo."
+          },
+          {
+            "label": "Multiplicador de equipo",
+            "value": "5 escuadras mentorizadas",
+            "description": "Lideró pods multifuncionales entre diseño, datos e ingeniería."
+          },
+          {
+            "label": "Historias con resultados",
+            "value": "$12M en ingresos influenciados",
+            "description": "Lanzamientos guiados por narrativa que impulsaron crecimiento medible."
+          }
+        ]
+      },
+      "languages": {
+        "title": "Mezcla de lenguajes",
+        "description": "Lenguajes principales en repositorios activos."
+      },
+      "top_repos": {
+        "title": "Repositorios destacados",
+        "description": "Proyectos emblemáticos que muestran oficio de ingeniería y narrativa.",
+        "cta": "Abrir repositorio"
+      },
+      "fallback": {
+        "title": "Instantánea sin conexión",
+        "description": "Las métricas en vivo pueden estar limitadas por el API de GitHub. Mostramos una vista en caché."
+      }
+    },
+    "resume": {
+      "title": "Currículum y trayectoria",
+      "subtitle": "Un resumen rápido del liderazgo, la ingeniería y el oficio narrativo de Arsalan.",
+      "meta_description": "Descarga el CV de Arsalan Afzal y explora experiencia, educación y reconocimientos.",
+      "download": "Descargar PDF",
+      "download_aria": "Descargar el CV de Arsalan en PDF",
+      "missing": "El PDF del currículum se está actualizando. ¡Vuelve pronto!",
+      "sections": {
+        "experience": {
+          "title": "Experiencia",
+          "items": [
+            {
+              "role": "Tecnólogo creativo principal",
+              "company": "Storywave Studio (Remoto)",
+              "period": "2022 — Presente",
+              "points": [
+                "Diseñó y lanzó experiencias narrativas que combinaron 3D en tiempo real, flujos asistidos por IA y storytelling con datos.",
+                "Prototipó marcos de medición que traducen señales de participación en resultados de negocio en ciclos de 6 semanas.",
+                "Mentorizó escuadras de diseño e ingeniería en experiencias digitales inclusivas y accesibles."
+              ]
+            },
+            {
+              "role": "Ingeniero full-stack senior",
+              "company": "Metric Labs",
+              "period": "2019 — 2022",
+              "points": [
+                "Lideró un pod multifuncional modernizando la plataforma de analítica con micro frontends y APIs basadas en eventos.",
+                "Mejoró la cadencia de despliegue de trimestral a semanal mediante CI/CD y automatización de QA.",
+                "Colaboró con equipos comerciales para traducir telemetría en dashboards interactivos con narrativa."
+              ]
+            }
+          ]
+        },
+        "education": {
+          "title": "Educación",
+          "items": [
+            {
+              "degree": "B.S. en Computación Centrada en Humanos",
+              "institution": "Georgia Institute of Technology",
+              "period": "2014 — 2018"
+            }
+          ]
+        },
+        "recognition": {
+          "title": "Reconocimientos",
+          "items": [
+            "Premios Webby — Experimental & Innovation (Finalista)",
+            "SXSW Innovation Awards — Experiencias inmersivas (Shortlist)",
+            "Programa GitHub Stars — Nombramiento comunitario"
+          ]
+        },
+        "toolkit": {
+          "title": "Toolkit",
+          "items": [
+            "Estrategia de producto full-stack",
+            "Experimentación guiada por historias",
+            "Liderazgo en sistemas de diseño",
+            "Prototipado en tiempo real y 3D"
+          ]
+        }
+      },
+      "cta": {
+        "title": "¿Necesitas una versión a medida?",
+        "description": "Escribe a través del formulario de contacto y Arsalan compartirá un reel de casos adaptado a tu industria."
+      }
+    }
+  }
+}

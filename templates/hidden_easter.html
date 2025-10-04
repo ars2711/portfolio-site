@@ -1,0 +1,135 @@
+{% extends "base.html" %} {% block content %}
+<section class="py-24">
+  <div class="container max-w-4xl mx-auto px-6 text-center space-y-8">
+    <p class="text-sm uppercase tracking-widest text-brand">
+      {{ t('easter.kicker') }}
+    </p>
+    <h1
+      class="text-4xl md:text-5xl font-bold text-slate-900 dark:text-slate-100"
+    >
+      {{ t('easter.title') }}
+    </h1>
+    <p class="text-slate-600 max-w-2xl mx-auto dark:text-slate-300">
+      {{ t('easter.body') | safe }}
+    </p>
+  </div>
+</section>
+
+<section class="pb-24">
+  <div
+    class="container max-w-6xl mx-auto px-6 grid gap-12 lg:grid-cols-[1.1fr_1fr] items-start"
+  >
+    <div class="space-y-6">
+      <div
+        class="inline-flex items-center gap-2 rounded-full border border-brand/40 bg-brand/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-brand"
+      >
+        ✨ {{ chatbot.title or t('easter.chatbot.title') }}
+      </div>
+      <h2 class="text-3xl font-semibold text-slate-900 dark:text-slate-100">
+        {{ chatbot.intro or t('easter.chatbot.intro') }}
+      </h2>
+      <p class="text-slate-600 leading-relaxed dark:text-slate-300">
+        {{ t('easter.meta') }}
+      </p>
+      <div
+        class="rounded-2xl border border-slate-200 bg-white/60 p-6 shadow-lg shadow-brand/10 dark:border-slate-800 dark:bg-slate-900/60"
+      >
+        <h3 class="text-sm uppercase tracking-[0.3em] text-brand mb-4">
+          {{ chatbot.suggestions_label or t('easter.chatbot.suggestions_label')
+          or 'Prompt sparks' }}
+        </h3>
+        <div class="flex flex-wrap gap-3" id="lumi-suggestions">
+          {% for suggestion in chatbot.suggestions %} {% if suggestion is
+          mapping %} {% set suggestion_label = suggestion.label %} {% set
+          suggestion_message = suggestion.message or suggestion.label %} {% else
+          %} {% set suggestion_label = suggestion %} {% set suggestion_message =
+          suggestion %} {% endif %}
+          <button
+            type="button"
+            class="rounded-full border border-brand/40 bg-brand/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-brand transition hover:bg-brand/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60"
+            data-lumi-suggestion="{{ suggestion_message }}"
+          >
+            {{ suggestion_label }}
+          </button>
+          {% else %}
+          <p class="text-sm text-slate-500 dark:text-slate-400">
+            {{ chatbot.empty or t('easter.chatbot.empty') }}
+          </p>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+
+    <div class="relative isolate">
+      <div
+        class="absolute -inset-6 -z-10 rounded-3xl bg-gradient-to-br from-brand/10 via-transparent to-brand/5 blur-3xl"
+      ></div>
+      <div
+        class="rounded-3xl border border-slate-200 bg-white/80 p-6 shadow-2xl dark:border-slate-800 dark:bg-slate-950/80"
+      >
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <p class="text-xs uppercase tracking-[0.3em] text-slate-400">
+              Lumi
+            </p>
+            <p class="text-lg font-semibold text-slate-900 dark:text-slate-100">
+              {{ chatbot.title or t('easter.chatbot.title') }}
+            </p>
+          </div>
+          <span class="text-brand" aria-hidden="true">● ● ●</span>
+        </div>
+        <div
+          id="lumi-messages"
+          class="h-64 overflow-y-auto space-y-3 border border-slate-200 rounded-2xl bg-slate-50/80 p-4 text-left text-sm text-slate-700 dark:border-slate-800 dark:bg-slate-900/80 dark:text-slate-200"
+          role="log"
+          aria-live="polite"
+        ></div>
+        <div
+          id="lumi-empty"
+          class="mt-4 text-sm text-slate-500 dark:text-slate-400"
+        >
+          {{ chatbot.empty or t('easter.chatbot.empty') }}
+        </div>
+        <div id="lumi-typing" class="mt-4 hidden text-sm text-brand">
+          {{ chatbot.typing or t('easter.chatbot.typing') }}
+        </div>
+        <form id="lumi-form" class="mt-6 flex flex-col gap-3">
+          <label for="lumi-input" class="sr-only"
+            >{{ chatbot.input_label or t('easter.chatbot.input_label') }}</label
+          >
+          <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
+            <input
+              id="lumi-input"
+              name="prompt"
+              type="text"
+              class="flex-1 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-700 shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+              placeholder="{{ chatbot.placeholder or t('easter.chatbot.placeholder') }}"
+              autocomplete="off"
+            />
+            <button
+              type="submit"
+              class="inline-flex items-center justify-center gap-2 rounded-xl bg-brand px-5 py-3 text-sm font-semibold text-slate-950 shadow-lg shadow-brand/30 transition hover:bg-brand/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60"
+            >
+              {{ chatbot.send or t('easter.chatbot.send') }}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="container max-w-4xl mx-auto px-6 mt-16 text-center">
+    <a
+      href="{{ url_for('landing') }}"
+      class="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white/70 px-6 py-3 text-sm font-semibold text-slate-600 transition hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60 dark:border-slate-700 dark:bg-slate-900/60 dark:text-slate-200"
+    >
+      {{ t('easter.cta') }}
+    </a>
+  </div>
+</section>
+{% endblock %} {% block extra_scripts %}
+<script>
+  window.LUMI_CONFIG = {{ chatbot | tojson | safe }};
+</script>
+<script src="{{ url_for('static', filename='js/easter.js') }}" defer></script>
+{% endblock %}

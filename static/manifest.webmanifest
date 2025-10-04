@@ -1,0 +1,23 @@
+{
+  "name": "Arsalan Afzal Portfolio",
+  "short_name": "Arsalan",
+  "description": "Offline-friendly showcase of Arsalan Afzal's creative technology work, storytelling, and experiments.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b1120",
+  "theme_color": "#14b8a6",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "/static/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/static/icons/icon-maskable.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}

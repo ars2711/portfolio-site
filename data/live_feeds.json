@@ -1,0 +1,21 @@
+{
+  "github_heatmap": [],
+  "spotify": {
+    "track": "Ambient Focus",
+    "artist": "Synthwave Studio",
+    "url": "https://open.spotify.com/track/0ZZf9jz85",
+    "updated": "2024-01-01T00:00:00Z"
+  },
+  "blog": [
+    {
+      "title": "Prototyping a multiplayer terminal",
+      "url": "https://mirror.xyz/arsalan/story-mode-terminal",
+      "published_at": "2024-03-18"
+    },
+    {
+      "title": "Designing achievements for portfolios",
+      "url": "https://mirror.xyz/arsalan/achievement-systems",
+      "published_at": "2024-02-02"
+    }
+  ]
+}

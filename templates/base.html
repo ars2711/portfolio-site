@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="{{ current_locale }}">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{ page_title or t('app.default_title') }}</title>
+    <meta
+      name="description"
+      content="{{ meta_description or t('app.default_description') }}"
+    />
+    {% set seo_title = page_title or t('app.default_title') %}
+    {% set seo_description = meta_description or t('app.default_description') %}
+  <meta name="author" content="Arsalan Afzal" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="{{ request.url }}" />
+  <meta property="og:title" content="{{ seo_title }}" />
+    <meta property="og:description" content="{{ seo_description }}" />
+    <meta property="og:type" content="{{ 'website' if request.path == '/' else 'article' }}" />
+    <meta property="og:url" content="{{ request.url }}" />
+    <meta property="og:site_name" content="{{ t('app.site_name') }}" />
+    <meta property="og:image" content="{{ url_for('static', filename='images/og-cover.png', _external=True) }}" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="{{ seo_title }}" />
+    <meta name="twitter:description" content="{{ seo_description }}" />
+    <meta name="twitter:image" content="{{ url_for('static', filename='images/og-cover.png', _external=True) }}" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#0b1120" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)" />
+  <link rel="manifest" href="{{ url_for('static', filename='manifest.webmanifest') }}" />
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='icons/icon.svg') }}" />
+  <link rel="apple-touch-icon" href="{{ url_for('static', filename='icons/icon-maskable.svg') }}" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'ui-sans-serif', 'system-ui'],
+            },
+            colors: {
+              brand: '#14b8a6',
+              dark: '#0b1120',
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      :root {
+        --console-bg: rgba(11, 17, 32, 0.95);
+        --console-border: rgba(148, 163, 184, 0.3);
+      }
+      body[data-experience-mode="recruiter"] [data-explorer-only] {
+        display: none !important;
+      }
+      body[data-experience-mode="explorer"] [data-recruiter-only] {
+        display: none !important;
+      }
+      body[data-experience-mode="recruiter"] .story-rich {
+        background: linear-gradient(145deg, rgba(248, 250, 252, 0.9) 0%, rgba(241, 245, 249, 0.7) 100%);
+        border-color: rgba(148, 163, 184, 0.45);
+      }
+      body[data-experience-mode="explorer"] .story-rich {
+        background: linear-gradient(160deg, rgba(20, 184, 166, 0.12) 0%, rgba(15, 118, 110, 0.08) 100%);
+        border-color: rgba(20, 184, 166, 0.4);
+      }
+      #cinematic-intro {
+        backdrop-filter: blur(28px);
+      }
+      #cinematic-intro [data-intro-log] {
+        transition: opacity 0.45s ease;
+      }
+      .command-nav {
+        font-family: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+        letter-spacing: 0.12em;
+      }
+      .command-pill {
+        background: rgba(15, 23, 42, 0.85);
+        border: 1px solid rgba(148, 163, 184, 0.3);
+        border-radius: 9999px;
+        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.18);
+      }
+      .command-pill button {
+        position: relative;
+      }
+      .command-pill button[aria-pressed="true"]::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: 9999px;
+        border: 1px solid rgba(20, 184, 166, 0.6);
+        box-shadow: 0 0 24px rgba(20, 184, 166, 0.35);
+      }
+    </style>
+    {% block extra_head %}{% endblock %}
+  </head>
+  <body data-experience-mode="explorer" class="font-sans min-h-screen flex flex-col bg-slate-50 text-slate-900 transition-colors duration-300 dark:bg-slate-950 dark:text-slate-100">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:rounded-md focus:bg-brand focus:px-4 focus:py-2 focus:text-slate-950"
+    >{{ t('app.skip_to_main') }}</a>
+    <div
+      id="cinematic-intro"
+      class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-950 text-slate-100"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="intro-title"
+    >
+      <div class="relative w-full max-w-3xl px-8">
+        <div class="absolute inset-0 blur-3xl bg-brand/40"></div>
+        <div class="relative border border-slate-800/80 bg-slate-950/95 rounded-3xl shadow-2xl overflow-hidden">
+          <div class="px-8 pt-10 pb-12 space-y-8">
+            <div class="space-y-4">
+              <p class="text-xs uppercase tracking-[0.3em] text-brand/80">Boot Sequence</p>
+              <h1 id="intro-title" class="text-3xl md:text-4xl font-semibold leading-tight">
+                <span class="block" data-intro-line="1">Initializing Arsalan v1.0</span>
+                <span class="block text-brand" data-intro-line="2">Builder of Digital Worlds</span>
+              </h1>
+            </div>
+            <div class="font-mono text-sm space-y-2" aria-live="polite">
+              <p data-intro-log="1" class="opacity-60">&gt; Loading immersive systems …</p>
+              <p data-intro-log="2" class="opacity-60">&gt; Spinning up AI mentor core …</p>
+              <p data-intro-log="3" class="opacity-60">&gt; Syncing future timelines …</p>
+              <p data-intro-log="4" class="opacity-60">&gt; Ready for exploration.</p>
+            </div>
+            <div class="flex items-center justify-between">
+              <button
+                type="button"
+                class="text-xs font-semibold uppercase tracking-[0.3em] text-slate-400 hover:text-brand transition"
+                data-intro-skip
+              >Skip intro</button>
+              <button
+                type="button"
+                class="inline-flex items-center gap-2 rounded-md bg-brand px-4 py-2 font-semibold text-slate-950 shadow-lg shadow-brand/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60"
+                data-intro-continue
+              >
+                Enter experience
+                <span aria-hidden="true">↦</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <header class="bg-white/80 dark:bg-slate-950/60 backdrop-blur border-b border-slate-200 dark:border-slate-800 sticky top-0 z-40 transition-colors">
+      <div class="container max-w-6xl mx-auto px-6 py-4 flex items-center justify-between gap-4">
+        <a href="{{ url_for('landing') }}" class="text-lg font-semibold tracking-tight text-slate-800 dark:text-slate-100" data-explorer-only>{{ t('app.brand') }}</a>
+        <div class="flex items-center gap-2" data-recruiter-only>
+          <span class="command-nav text-xs uppercase tracking-[0.3em] text-slate-500">arsalan@recruiter-mode</span>
+        </div>
+        <div class="flex items-center gap-6">
+          <nav aria-label="Primary navigation">
+            <ul class="command-nav flex items-center gap-4 text-[11px] font-semibold uppercase tracking-[0.28em] text-slate-500 dark:text-slate-300">
+              {% for item in nav_links %}
+              <li>
+                <a
+                  href="{{ url_for(item.endpoint) }}"
+                  class="relative inline-flex items-center gap-2 rounded-full border border-transparent px-3 py-1 transition hover:border-brand/40 hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60"
+                  data-explorer-only
+                  >{{ item.label }}</a
+                >
+              </li>
+              {% endfor %}
+              <li>
+                <a
+                  href="{{ url_for('projects') }}"
+                  class="relative inline-flex items-center gap-2 rounded-full border border-transparent px-3 py-1 transition hover:border-brand/40 hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60"
+                  data-recruiter-only
+                ><span aria-hidden="true">$</span> ls projects</a>
+              </li>
+              <li>
+                <a
+                  href="{{ url_for('resume') }}"
+                  class="relative inline-flex items-center gap-2 rounded-full border border-transparent px-3 py-1 transition hover:border-brand/40 hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60"
+                  data-recruiter-only
+                ><span aria-hidden="true">$</span> cat resume</a>
+              </li>
+            </ul>
+          </nav>
+          <div class="flex items-center gap-2">
+            <div
+              class="hidden md:flex items-center command-pill text-[11px] font-semibold uppercase tracking-[0.3em] text-slate-400"
+              role="group"
+              aria-label="Experience mode"
+            >
+              <button
+                type="button"
+                data-mode-choice="explorer"
+                class="px-4 py-1.5 rounded-full transition"
+              >Explorer</button>
+              <button
+                type="button"
+                data-mode-choice="recruiter"
+                class="px-4 py-1.5 rounded-full transition"
+              >Recruiter</button>
+            </div>
+            <button
+              type="button"
+              class="md:hidden inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-white/70 px-3 py-1.5 text-xs font-semibold uppercase tracking-widest text-slate-700 shadow-sm transition hover:bg-slate-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60 dark:border-slate-700 dark:bg-slate-900/70 dark:text-slate-200 dark:hover:bg-slate-800"
+              data-mode-toggle
+            >
+              <span aria-hidden="true">🛰️</span>
+              <span data-mode-toggle-label>Explorer</span>
+            </button>
+            <button
+              id="sound-toggle"
+              type="button"
+              class="inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-white/70 px-3 py-1.5 text-xs font-semibold uppercase tracking-widest text-slate-700 shadow-sm transition hover:bg-slate-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60 dark:border-slate-700 dark:bg-slate-900/70 dark:text-slate-200 dark:hover:bg-slate-800"
+              aria-pressed="true"
+              aria-label="{{ t('controls.sound_toggle_label') }}"
+              data-label-on="{{ t('controls.sound_disable') }}"
+              data-label-off="{{ t('controls.sound_enable') }}"
+              data-explorer-only
+            >
+              <span aria-hidden="true">🔊</span>
+              <span class="sr-only">{{ t('controls.sound') }}</span>
+            </button>
+            <button
+              id="theme-toggle"
+              type="button"
+              class="inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-white/70 px-3 py-1.5 text-xs font-semibold uppercase tracking-widest text-slate-700 shadow-sm transition hover:bg-slate-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60 dark:border-slate-700 dark:bg-slate-900/70 dark:text-slate-200 dark:hover:bg-slate-800"
+              aria-pressed="false"
+              aria-label="{{ t('controls.theme_toggle_label') }}"
+              data-label-light="{{ t('controls.theme_label_light') }}"
+              data-label-dark="{{ t('controls.theme_label_dark') }}"
+            >
+              <span aria-hidden="true" data-theme-icon>🌞</span>
+              <span class="sr-only">{{ t('controls.theme') }}</span>
+            </button>
+            <button
+              id="terminal-toggle"
+              type="button"
+              class="inline-flex items-center gap-1.5 rounded-md border border-brand/50 bg-brand/10 px-3 py-1.5 text-xs font-semibold uppercase tracking-widest text-brand transition hover:bg-brand/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60"
+              aria-controls="terminal-overlay"
+              aria-expanded="false"
+              data-explorer-only
+            >
+              <span aria-hidden="true">⌘</span>
+              {{ t('controls.terminal') }}
+            </button>
+            <button
+              type="button"
+              class="inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-white/70 px-3 py-1.5 text-xs font-semibold uppercase tracking-widest text-slate-700 shadow-sm transition hover:bg-slate-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60 dark:border-slate-700 dark:bg-slate-900/70 dark:text-slate-200 dark:hover:bg-slate-800"
+              data-achievements-toggle
+            >
+              <span aria-hidden="true">🏆</span>
+              <span class="hidden md:inline">Badges</span>
+            </button>
+            <form
+              action="{{ url_for('set_language') }}"
+              method="post"
+              class="inline-flex items-center gap-2 rounded-md border border-slate-300 bg-white/70 px-2 py-1 text-xs font-semibold uppercase tracking-widest text-slate-700 shadow-sm transition hover:bg-slate-200 focus-within:ring-2 focus-within:ring-brand/60 dark:border-slate-700 dark:bg-slate-900/70 dark:text-slate-200 dark:hover:bg-slate-800"
+            >
+              <label class="sr-only" for="language-select">{{ t('controls.language_label') }}</label>
+              <select
+                id="language-select"
+                name="lang"
+                class="bg-transparent appearance-none focus:outline-none"
+                aria-label="{{ t('controls.language_aria') }}"
+                onchange="this.form.submit()"
+              >
+                {% for locale in available_locales %}
+                <option value="{{ locale.code }}" {% if locale.code == current_locale %}selected{% endif %}>{{ locale.label }}</option>
+                {% endfor %}
+              </select>
+              <input type="hidden" name="next" value="{{ request.url }}" />
+            </form>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1" id="main">
+      {% block content %}{% endblock %}
+    </main>
+
+    <footer class="border-t border-slate-200 bg-white/80 backdrop-blur dark:border-slate-800 dark:bg-slate-950/70">
+      <div class="container max-w-6xl mx-auto px-6 py-8 text-sm text-slate-500 flex flex-col gap-2 md:flex-row md:items-center md:justify-between dark:text-slate-400">
+        <p>&copy; {{ current_year }} {{ t('app.footer.note') }}</p>
+        <div class="flex gap-4">
+          <a href="https://github.com/arsalanafzal" class="hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60" aria-label="GitHub">{{ t('app.footer.links.github') }}</a>
+          <a href="https://www.linkedin.com/in/arsalanafzal" class="hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60" aria-label="LinkedIn">{{ t('app.footer.links.linkedin') }}</a>
+          <a href="mailto:arsalan@example.com" class="hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60" aria-label="Email">{{ t('app.footer.links.email') }}</a>
+        </div>
+      </div>
+    </footer>
+
+    <div
+      id="terminal-overlay"
+      class="hidden fixed inset-0 bg-white/90 backdrop-blur z-50 text-left dark:bg-slate-950/95"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="terminal-title"
+    >
+      <div class="max-w-3xl mx-auto mt-20 border border-slate-200 bg-white rounded-lg shadow-2xl overflow-hidden dark:border-slate-800 dark:bg-slate-950">
+        <div class="flex items-center justify-between px-4 py-3 border-b border-slate-200 dark:border-slate-800">
+          <h2 id="terminal-title" class="text-sm tracking-wide uppercase text-slate-500 dark:text-slate-400">{{ t('terminal.title') }}</h2>
+          <button
+            type="button"
+            class="text-slate-500 hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60 dark:text-slate-400"
+            data-close-terminal
+            aria-label="{{ t('terminal.close') }}"
+          >
+            ✕
+          </button>
+        </div>
+        <div class="p-4 space-y-3">
+          <div class="text-xs text-slate-500 dark:text-slate-400">{{ t('terminal.helper') | safe }}</div>
+          <div
+            id="terminal-output"
+            class="h-64 overflow-y-auto font-mono text-sm bg-slate-100 border border-slate-200 rounded p-3 text-slate-700 dark:bg-slate-900 dark:border-slate-800 dark:text-slate-200"
+            role="log"
+            aria-live="polite"
+          ></div>
+          <form id="terminal-form" class="flex items-center gap-2" autocomplete="off">
+            <label class="sr-only" for="terminal-input">Terminal command</label>
+            <span class="font-mono text-brand" aria-hidden="true">&gt;</span>
+            <input
+              id="terminal-input"
+              name="command"
+              type="text"
+              class="flex-1 bg-white border border-slate-200 rounded px-3 py-2 font-mono text-sm text-slate-700 shadow-sm focus:outline-none focus:ring-2 focus:ring-brand dark:bg-slate-900 dark:border-slate-800 dark:text-slate-200"
+              placeholder="{{ t('terminal.placeholder') }}"
+            />
+            <button
+              type="submit"
+              class="bg-brand text-slate-950 px-3 py-2 rounded-md text-sm font-semibold hover:bg-brand/90 focus:outline-none focus:ring-2 focus:ring-brand"
+            >
+              {{ t('terminal.submit') }}
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div
+      id="achievements-overlay"
+      class="hidden fixed inset-0 z-50 bg-slate-950/90 backdrop-blur flex items-center justify-center"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="achievements-title"
+    >
+      <div class="max-w-3xl w-full mx-6 rounded-3xl border border-brand/30 bg-slate-900/80 p-8 shadow-2xl shadow-brand/30 text-slate-100">
+        <div class="flex items-center justify-between gap-4">
+          <div>
+            <p class="command-nav text-xs uppercase tracking-[0.3em] text-brand/80">Achievement dossier</p>
+            <h2 id="achievements-title" class="text-2xl font-semibold">Unlocked badges</h2>
+          </div>
+          <button type="button" class="rounded-full border border-brand/40 px-4 py-2 text-sm uppercase tracking-[0.3em] text-brand hover:bg-brand/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/70" data-close-achievements>
+            Close
+          </button>
+        </div>
+        <div class="mt-6 grid gap-4 md:grid-cols-2" id="achievements-grid" aria-live="polite"></div>
+        <p class="mt-6 text-xs text-slate-400" id="achievements-summary"></p>
+      </div>
+    </div>
+
+    <div
+      id="game-modal"
+      class="hidden fixed inset-0 bg-white/90 backdrop-blur z-50 items-center justify-center dark:bg-slate-950/95"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="game-modal-title"
+    >
+      <div class="bg-white border border-slate-200 rounded-2xl max-w-3xl w-full mx-4 shadow-2xl overflow-hidden flex flex-col dark:border-slate-700 dark:bg-slate-900">
+        <div class="flex items-center justify-between px-4 py-3 border-b border-slate-200 dark:border-slate-700">
+          <h2 id="game-modal-title" class="text-sm uppercase tracking-widest text-slate-500 dark:text-slate-400" tabindex="-1">{{ t('game.title') }}</h2>
+          <button type="button" class="text-slate-500 hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60 dark:text-slate-400" data-close-game aria-label="{{ t('game.close') }}">✕</button>
+        </div>
+        <div class="p-6 bg-slate-100 flex-1 flex flex-col gap-6 dark:bg-slate-950">
+          <div class="relative border border-slate-200 rounded-xl overflow-hidden dark:border-slate-800">
+            <canvas id="game-canvas" class="w-full h-72 md:h-80" width="640" height="360" aria-label="Mini game arena"></canvas>
+            <div
+              id="game-overlay"
+              class="absolute inset-0 hidden bg-white/90 backdrop-blur flex-col items-center justify-center text-center gap-4 dark:bg-slate-950/90"
+              role="status"
+            >
+              <p class="text-brand text-lg font-semibold">{{ t('game.congrats') }}</p>
+              <ul id="game-facts" class="space-y-2 text-sm text-slate-600 dark:text-slate-300"></ul>
+              <div class="flex gap-3">
+                <button type="button" class="bg-brand text-slate-950 px-4 py-2 rounded-md font-semibold" data-game-restart>{{ t('game.play_again') }}</button>
+                <button type="button" class="border border-slate-300 px-4 py-2 rounded-md text-slate-600 dark:border-slate-600 dark:text-slate-200" data-close-game>{{ t('game.close') }}</button>
+              </div>
+            </div>
+          </div>
+          <p class="text-xs text-slate-500 dark:text-slate-400">{{ t('game.instructions') }}</p>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" integrity="sha512-JPFXLKbx6WBHh7FprgnyLr7F0WKuWdPfJgsjvLQAmAREX0w8OJbRRqtD9h5pz50jdKQqr8wRnnQjnFCEpo/0lQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" integrity="sha512-sfC+N1HTkM6rEoA71VwMEdVume99g8M86z9b48XYqw3/ot1I0mj5Qa21h8whYaf0Zy+CnsQOhcKv937S0OeUIA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r152/three.min.js" integrity="sha512-mG2AV2XpVjrlZfz9QbCqYJoBo+J0r+pKrAphumiaLCEtIeWYQf06F305u2T4J9VtboK8jYfXvdRc8yjclUV5wQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script>
+      window.PROJECTS = {{ all_projects | tojson | safe }};
+      window.ACHIEVEMENTS = {{ achievements | tojson | safe }};
+    </script>
+    <script src="{{ url_for('static', filename='js/sound.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='js/game.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='js/terminal.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='js/three-widget.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='js/achievements.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='js/pwa.js') }}" defer></script>
+    {% block extra_scripts %}{% endblock %}
+  </body>
+</html>

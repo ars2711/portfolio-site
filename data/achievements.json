@@ -1,0 +1,89 @@
+{
+  "toast": {
+    "title": "Achievement unlocked",
+    "body": "You just added another badge to Arsalan's dossier."
+  },
+  "order": [
+    "story_begins",
+    "origin",
+    "mentor",
+    "storyteller",
+    "architect",
+    "ai_core",
+    "collider",
+    "timeline_2018",
+    "timeline_2020",
+    "timeline_2022",
+    "timeline_2024",
+    "timeline_2025"
+  ],
+  "items": {
+    "story_begins": {
+      "title": "Story Initiated",
+      "description": "You launched immersive mode from the about page.",
+      "icon": "🚀",
+      "unlocked_label": "Story mode live"
+    },
+    "origin": {
+      "title": "Origin Seeker",
+      "description": "Discovered Arsalan's Karachi shader experiments.",
+      "icon": "✨",
+      "unlocked_label": "Origin decoded"
+    },
+    "mentor": {
+      "title": "Mentorship Pulse",
+      "description": "Learned about the bootcamp architect chapter.",
+      "icon": "🧑‍🏫",
+      "unlocked_label": "Mentor resonance"
+    },
+    "storyteller": {
+      "title": "Narrative Weaver",
+      "description": "Explored the data storytelling milestone.",
+      "icon": "📝",
+      "unlocked_label": "Narrative synced"
+    },
+    "architect": {
+      "title": "Immersive Architect",
+      "description": "Witnessed the global experiential launches.",
+      "icon": "🌐",
+      "unlocked_label": "Experience architect"
+    },
+    "ai_core": {
+      "title": "AI Core Link",
+      "description": "Activated the AI mentor chapter.",
+      "icon": "🤖",
+      "unlocked_label": "AI core bonded"
+    },
+    "collider": {
+      "title": "Future Collider",
+      "description": "Reached the collaborative future prototype.",
+      "icon": "🛸",
+      "unlocked_label": "Future bound"
+    },
+    "timeline_2018": {
+      "title": "2018 Chronicle",
+      "description": "Reviewed the 2018 milestone in the classic timeline.",
+      "icon": "📆"
+    },
+    "timeline_2020": {
+      "title": "2020 Chronicle",
+      "description": "Paused on the 2020 milestone entry.",
+      "icon": "📆"
+    },
+    "timeline_2022": {
+      "title": "2022 Chronicle",
+      "description": "Witnessed the 2022 timeline beat.",
+      "icon": "📆"
+    },
+    "timeline_2024": {
+      "title": "2024 Chronicle",
+      "description": "Caught the 2024 highlight.",
+      "icon": "📆"
+    },
+    "timeline_2025": {
+      "title": "2025 Chronicle",
+      "description": "Looked ahead at the 2025 vision marker.",
+      "icon": "📆"
+    }
+  }
+}

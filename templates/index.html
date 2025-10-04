@@ -1,0 +1,148 @@
+{% extends "base.html" %} {% block content %}
+<section class="relative overflow-hidden">
+  <div
+    class="container max-w-6xl mx-auto px-6 pt-24 pb-32 grid md:grid-cols-2 gap-16 items-center"
+  >
+    <div>
+      <p class="text-sm uppercase tracking-widest text-brand mb-4">
+        {{ t('home.hero.kicker') }}
+      </p>
+      <h1
+        class="text-4xl md:text-5xl font-bold leading-tight mb-6"
+        data-animate="fade-up"
+      >
+        {{ t('home.hero.title') }}
+      </h1>
+      <p
+        class="text-lg text-slate-600 mb-8 max-w-xl dark:text-slate-200"
+        data-animate="fade-up"
+        data-delay="0.1"
+      >
+        {{ t('home.hero.subtitle') }}
+      </p>
+      <div class="flex flex-wrap gap-4" data-animate="fade-up" data-delay="0.2">
+        <a
+          href="{{ url_for('projects') }}"
+          class="bg-brand text-slate-950 px-6 py-3 rounded-md font-semibold shadow-lg shadow-brand/30 hover:bg-brand/90 focus:outline-none focus:ring-2 focus:ring-brand"
+        >
+          {{ t('home.hero.primary_cta') }}
+        </a>
+        <a
+          href="{{ url_for('contact') }}"
+          class="border border-slate-300 px-6 py-3 rounded-md font-semibold text-slate-700 hover:border-brand hover:text-brand focus:outline-none focus:ring-2 focus:ring-brand/40 dark:border-slate-700 dark:text-slate-200"
+        >
+          {{ t('home.hero.secondary_cta') }}
+        </a>
+        <a
+          href="{{ url_for('stats') }}"
+          class="border border-slate-300 px-6 py-3 rounded-md font-semibold text-slate-700 hover:border-brand hover:text-brand focus:outline-none focus:ring-2 focus:ring-brand/40 dark:border-slate-700 dark:text-slate-200"
+        >
+          {{ t('home.hero.tertiary_cta') }}
+        </a>
+        <a
+          href="{{ url_for('resume') }}"
+          class="border border-transparent px-6 py-3 rounded-md font-semibold text-slate-700 hover:text-brand focus:outline-none focus:ring-2 focus:ring-brand/40 dark:text-slate-200"
+        >
+          {{ t('home.hero.resume_cta') }}
+        </a>
+      </div>
+    </div>
+    <div class="relative" aria-hidden="true">
+      <div
+        id="three-widget"
+        class="w-full aspect-square rounded-3xl border border-slate-200 bg-slate-100 dark:border-slate-800 dark:bg-slate-900"
+      ></div>
+      <div
+        class="absolute inset-0 -z-10 bg-gradient-to-br from-brand/10 via-white to-transparent blur-3xl dark:from-brand/30 dark:via-slate-900"
+      ></div>
+    </div>
+  </div>
+</section>
+
+<section
+  class="bg-slate-100 border-y border-slate-200 dark:bg-slate-900/40 dark:border-slate-800"
+>
+  <div class="container max-w-6xl mx-auto px-6 py-16">
+    <div class="flex items-center justify-between mb-10">
+      <div>
+        <h2 class="text-2xl font-semibold">{{ t('home.featured.heading') }}</h2>
+        <p class="text-sm text-slate-500 dark:text-slate-400">
+          {{ t('home.featured.tagline') }}
+        </p>
+      </div>
+      <a
+        href="{{ url_for('projects') }}"
+        class="text-sm text-brand hover:underline"
+        >{{ t('home.featured.cta') }}</a
+      >
+    </div>
+    <div class="grid gap-8 md:grid-cols-3" data-animate="stagger">
+      {% for project in featured_projects %}
+      <article
+        class="group bg-white/80 rounded-2xl border border-slate-200 overflow-hidden transition shadow-lg shadow-slate-200/60 dark:bg-slate-950/60 dark:border-slate-800 dark:shadow-slate-950/40"
+        data-sound-key="hover"
+      >
+        <img
+          src="{{ project.thumbnail }}"
+          alt="Thumbnail for {{ project.title }}"
+          class="h-40 w-full object-cover"
+          loading="lazy"
+          decoding="async"
+        />
+        <div class="p-6 space-y-3">
+          <h3
+            class="text-xl font-semibold group-hover:text-brand transition-colors"
+          >
+            {{ project.title }}
+          </h3>
+          <p class="text-sm text-slate-600 dark:text-slate-300">
+            {{ project.description }}
+          </p>
+          <div class="flex flex-wrap gap-2">
+            {% for tech in project.stack[:4] %}
+            <span
+              class="inline-flex items-center text-xs px-2 py-1 bg-brand/10 text-brand rounded-full border border-brand/40"
+              >{{ tech }}</span
+            >
+            {% endfor %}
+          </div>
+          <a
+            href="{{ url_for('project_detail', slug=project.slug) }}"
+            class="inline-flex items-center gap-2 text-sm text-brand group-hover:gap-3 transition-all"
+          >
+            {{ t('home.featured.link_label') }}
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </article>
+      {% else %}
+      <p class="text-slate-500 col-span-full dark:text-slate-400">
+        {{ t('home.featured.empty') }}
+      </p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section
+  class="container max-w-6xl mx-auto px-6 py-16 grid md:grid-cols-3 gap-10"
+  aria-labelledby="insights-title"
+>
+  <h2 id="insights-title" class="text-2xl font-semibold md:col-span-1">
+    {{ t('home.insights.heading') }}
+  </h2>
+  <div class="md:col-span-2 space-y-8 text-slate-600 dark:text-slate-200">
+    {% for insight in insights %}
+    <div class="flex gap-3">
+      <span class="text-brand text-xl">{{ "%02d" | format(loop.index) }}</span>
+      <div>
+        <h3 class="text-lg font-semibold text-slate-900 dark:text-slate-100">
+          {{ insight.title }}
+        </h3>
+        <p>{{ insight.description }}</p>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}
