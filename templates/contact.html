@@ -1,119 +1,239 @@
 {% extends "base.html" %} {% block content %}
-<section class="py-20">
+<!-- Contact Hero Section -->
+<section
+  class="relative overflow-hidden py-24 bg-gradient-to-br from-slate-50 via-white to-slate-100 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950"
+>
+  <!-- Parallax Background -->
   <div
-    class="container max-w-4xl mx-auto px-6 grid gap-12 md:grid-cols-[1fr,1.2fr] items-start"
+    class="scroll-parallax absolute inset-0 opacity-10"
+    data-parallax-speed="0.3"
   >
-    <div class="space-y-6 text-slate-600 dark:text-slate-300">
-      <h1 class="text-3xl font-bold">{{ t('contact.title') }}</h1>
-      <p class="text-slate-600 dark:text-slate-400">
-        {{ t('contact.subtitle') }}
-      </p>
+    <div
+      class="absolute top-20 right-20 w-96 h-96 bg-brand-500 rounded-full blur-3xl"
+    ></div>
+    <div
+      class="absolute bottom-20 left-20 w-96 h-96 bg-brand-700 rounded-full blur-3xl"
+    ></div>
+  </div>
+
+  <div
+    class="container relative z-10 max-w-6xl mx-auto px-6 grid gap-12 md:grid-cols-[1fr,1.3fr] items-start"
+  >
+    <!-- Left Column: Info -->
+    <div class="scroll-slide-left space-y-8 text-slate-600 dark:text-slate-300">
+      <div class="space-y-4">
+        <p
+          class="text-sm uppercase tracking-[0.3em] text-brand-600 dark:text-brand-400 font-semibold flex items-center gap-2"
+        >
+          <i class="bi bi-chat-dots"></i>
+          Get In Touch
+        </p>
+        <h1
+          class="scroll-text-reveal text-4xl md:text-6xl font-bold text-slate-900 dark:text-slate-100"
+          data-split-type="words"
+        >
+          {{ t('contact.title') }}
+        </h1>
+        <p class="text-lg text-slate-600 dark:text-slate-400 leading-relaxed">
+          {{ t('contact.subtitle') }}
+        </p>
+      </div>
+
+      <!-- Conversation Topics Card -->
       <div
-        class="bg-white border border-slate-200 rounded-xl p-6 space-y-3 shadow-sm dark:bg-slate-950/70 dark:border-slate-800"
+        class="scroll-fade-in bg-white dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 rounded-2xl p-8 space-y-4 shadow-lg backdrop-blur-sm"
       >
-        <h2
-          class="text-sm uppercase tracking-widest text-slate-500 dark:text-slate-400"
-        >
-          {{ t('contact.conversation_title') }}
-        </h2>
-        <ul
-          class="list-disc list-inside text-sm text-slate-600 space-y-2 dark:text-slate-300"
-        >
+        <div class="flex items-center gap-3">
+          <i
+            class="bi bi-lightbulb text-2xl text-brand-600 dark:text-brand-400"
+          ></i>
+          <h2
+            class="text-lg font-bold uppercase tracking-[0.2em] text-slate-700 dark:text-slate-300"
+          >
+            {{ t('contact.conversation_title') }}
+          </h2>
+        </div>
+        <ul class="space-y-3 text-sm text-slate-600 dark:text-slate-300">
           {% for item in conversation_items %}
-          <li>{{ item | safe }}</li>
+          <li class="flex items-start gap-3">
+            <i class="bi bi-check-circle text-brand-500 mt-0.5 shrink-0"></i>
+            <span>{{ item | safe }}</span>
+          </li>
           {% endfor %}
         </ul>
       </div>
+
+      <!-- Social Links -->
+      <div class="scroll-fade-in flex flex-wrap gap-4">
+        <a
+          href="https://github.com/ars2711"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-cursor-hover
+          data-magnetic
+          class="flex items-center gap-2 px-4 py-2 bg-slate-800 hover:bg-slate-700 text-white rounded-lg transition-all hover:scale-105"
+        >
+          <i class="bi bi-github"></i>
+          GitHub
+        </a>
+        <a
+          href="https://linkedin.com/in/ars2711"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-cursor-hover
+          data-magnetic
+          class="flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-all hover:scale-105"
+        >
+          <i class="bi bi-linkedin"></i>
+          LinkedIn
+        </a>
+        <a
+          href="https://twitter.com/arsalanafzal"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-cursor-hover
+          data-magnetic
+          class="flex items-center gap-2 px-4 py-2 bg-sky-500 hover:bg-sky-600 text-white rounded-lg transition-all hover:scale-105"
+        >
+          <i class="bi bi-twitter"></i>
+          Twitter
+        </a>
+      </div>
     </div>
 
-    <div>
+    <!-- Right Column: Contact Form -->
+    <div class="scroll-slide-right">
+      <!-- Flash Messages -->
       {% with messages = get_flashed_messages(with_categories=true) %} {% if
       messages %}
-      <div class="space-y-2 mb-6">
+      <div class="space-y-3 mb-6">
         {% for category, message in messages %}
         <div
-          class="px-4 py-3 rounded-md text-sm {{ 'bg-emerald-500/10 text-emerald-700 border border-emerald-200 dark:text-emerald-300 dark:border-emerald-500/40' if category == 'success' else 'bg-rose-500/10 text-rose-700 border border-rose-200 dark:text-rose-300 dark:border-rose-500/40' }}"
+          class="scroll-fade-in px-6 py-4 rounded-xl text-sm font-medium flex items-center gap-3 {{ 'bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-900/20 dark:text-emerald-300 dark:border-emerald-500/40' if category == 'success' else 'bg-rose-50 text-rose-700 border border-rose-200 dark:bg-rose-900/20 dark:text-rose-300 dark:border-rose-500/40' }}"
         >
+          <i
+            class="bi bi-{{ 'check-circle-fill' if category == 'success' else 'x-circle-fill' }} text-xl"
+          ></i>
           {{ message }}
         </div>
         {% endfor %}
       </div>
-      {% endif %} {% endwith %} {% if success_message %}
+      {% endif %} {% endwith %}
+
+      <!-- Success Summary -->
+      {% if success_message %}
       <div
-        class="bg-white border border-slate-200 rounded-xl p-5 mb-6 text-sm text-slate-600 shadow-sm dark:bg-slate-950/70 dark:border-slate-800 dark:text-slate-300"
+        class="scroll-fade-in bg-white dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 mb-6 text-sm text-slate-600 dark:text-slate-300 shadow-md"
       >
-        <p class="font-semibold text-slate-900 mb-2 dark:text-slate-100">
+        <p
+          class="font-bold text-lg text-slate-900 dark:text-slate-100 mb-4 flex items-center gap-2"
+        >
+          <i class="bi bi-check-circle-fill text-emerald-500"></i>
           {{ summary_title }}
         </p>
-        <p>
-          <strong>{{ t('contact.summary_fields.name') }}:</strong> {{
-          success_message.name }}
-        </p>
-        <p>
-          <strong>{{ t('contact.summary_fields.email') }}:</strong> {{
-          success_message.email }}
-        </p>
-        <p>
-          <strong>{{ t('contact.summary_fields.message') }}:</strong> {{
-          success_message.message }}
-        </p>
+        <div class="space-y-2">
+          <p>
+            <strong class="text-slate-900 dark:text-slate-100"
+              >{{ t('contact.summary_fields.name') }}:</strong
+            >
+            {{ success_message.name }}
+          </p>
+          <p>
+            <strong class="text-slate-900 dark:text-slate-100"
+              >{{ t('contact.summary_fields.email') }}:</strong
+            >
+            {{ success_message.email }}
+          </p>
+          <p>
+            <strong class="text-slate-900 dark:text-slate-100"
+              >{{ t('contact.summary_fields.message') }}:</strong
+            >
+            {{ success_message.message }}
+          </p>
+        </div>
       </div>
       {% endif %}
 
+      <!-- Contact Form -->
       <form
         action="{{ url_for('contact') }}"
         method="post"
-        class="bg-white border border-slate-200 rounded-2xl p-6 space-y-6 shadow-md dark:bg-slate-950/70 dark:border-slate-800"
+        class="bg-white dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 rounded-2xl p-8 space-y-6 shadow-xl backdrop-blur-sm"
         novalidate
         data-sound-send="contact"
       >
-        <div class="space-y-1">
-          <label for="name" class="text-sm text-slate-600 dark:text-slate-300"
-            >{{ t('contact.form.name_label') }}</label
+        <div class="space-y-2">
+          <label
+            for="name"
+            class="flex items-center gap-2 text-sm font-semibold text-slate-700 dark:text-slate-300"
           >
+            <i class="bi bi-person"></i>
+            {{ t('contact.form.name_label') }}
+          </label>
           <input
             type="text"
             id="name"
             name="name"
-            class="w-full bg-white border border-slate-300 rounded-lg px-4 py-3 text-slate-700 shadow-sm focus:outline-none focus:ring-2 focus:ring-brand dark:bg-slate-900 dark:border-slate-800 dark:text-slate-200"
+            data-cursor-hover
+            class="w-full bg-white dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-800 rounded-xl px-5 py-3.5 text-slate-900 dark:text-slate-100 shadow-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition-all"
             placeholder="{{ t('contact.form.name_placeholder') }}"
             required
           />
         </div>
-        <div class="space-y-1">
-          <label for="email" class="text-sm text-slate-600 dark:text-slate-300"
-            >{{ t('contact.form.email_label') }}</label
+
+        <div class="space-y-2">
+          <label
+            for="email"
+            class="flex items-center gap-2 text-sm font-semibold text-slate-700 dark:text-slate-300"
           >
+            <i class="bi bi-envelope"></i>
+            {{ t('contact.form.email_label') }}
+          </label>
           <input
             type="email"
             id="email"
             name="email"
-            class="w-full bg-white border border-slate-300 rounded-lg px-4 py-3 text-slate-700 shadow-sm focus:outline-none focus:ring-2 focus:ring-brand dark:bg-slate-900 dark:border-slate-800 dark:text-slate-200"
+            data-cursor-hover
+            class="w-full bg-white dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-800 rounded-xl px-5 py-3.5 text-slate-900 dark:text-slate-100 shadow-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition-all"
             placeholder="{{ t('contact.form.email_placeholder') }}"
             required
           />
         </div>
-        <div class="space-y-1">
+
+        <div class="space-y-2">
           <label
             for="message"
-            class="text-sm text-slate-600 dark:text-slate-300"
-            >{{ t('contact.form.message_label') }}</label
+            class="flex items-center gap-2 text-sm font-semibold text-slate-700 dark:text-slate-300"
+          >
+            <i class="bi bi-chat-text"></i>
+            {{ t('contact.form.message_label') }}</label
           >
           <textarea
             id="message"
             name="message"
-            rows="5"
-            class="w-full bg-white border border-slate-300 rounded-lg px-4 py-3 text-slate-700 shadow-sm focus:outline-none focus:ring-2 focus:ring-brand dark:bg-slate-900 dark:border-slate-800 dark:text-slate-200"
+            rows="6"
+            data-cursor-hover
+            class="w-full bg-white dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-800 rounded-xl px-5 py-3.5 text-slate-900 dark:text-slate-100 shadow-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition-all resize-none"
             placeholder="{{ t('contact.form.message_placeholder') }}"
             required
           ></textarea>
         </div>
+
         <button
           type="submit"
-          class="bg-brand text-slate-950 px-6 py-3 rounded-md font-semibold hover:bg-brand/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand w-full"
+          data-cursor-hover
+          data-magnetic
+          class="w-full bg-gradient-to-r from-brand-600 to-brand-500 hover:from-brand-700 hover:to-brand-600 text-white px-8 py-4 rounded-xl font-bold shadow-lg shadow-brand-500/30 hover:shadow-brand-500/50 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] flex items-center justify-center gap-3 group"
         >
+          <i
+            class="bi bi-send group-hover:translate-x-1 transition-transform"
+          ></i>
           {{ t('contact.form.submit') }}
         </button>
+
+        <p class="text-xs text-center text-slate-500 dark:text-slate-400">
+          Your information is safe and will never be shared.
+        </p>
       </form>
     </div>
   </div>

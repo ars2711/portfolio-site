@@ -7,21 +7,26 @@
     "bio": "I am a professional Frontend developer. Usually working with frontend and sometimes playing with C++ and Python."
   },
   "totals": {
-    "repos": 11,
+    "repos": 12,
     "stars": 1,
-    "followers": 1,
-    "recent": 4
+    "followers": 2,
+    "recent": 5
   },
   "languages": [
     {
       "name": "HTML",
-      "count": 6,
-      "percentage": 60.0
+      "count": 5,
+      "percentage": 45.5
     },
     {
       "name": "JavaScript",
       "count": 4,
-      "percentage": 40.0
+      "percentage": 36.4
+    },
+    {
+      "name": "Python",
+      "count": 2,
+      "percentage": 18.2
     }
   ],
   "top_repos": [
@@ -34,6 +39,22 @@
       "pushed_at": "2024-04-19T09:09:37Z"
     },
     {
+      "name": "nsa-site",
+      "description": null,
+      "stars": 0,
+      "url": "https://github.com/ars2711/nsa-site",
+      "language": "Python",
+      "pushed_at": "2025-10-21T06:36:28Z"
+    },
+    {
+      "name": "portfolio-site",
+      "description": null,
+      "stars": 0,
+      "url": "https://github.com/ars2711/portfolio-site",
+      "language": "Python",
+      "pushed_at": "2025-10-04T05:18:13Z"
+    },
+    {
       "name": "NeoBox",
       "description": "CS50 Final Project - Swiss Army Knife Web App",
       "stars": 0,
@@ -42,32 +63,16 @@
       "pushed_at": "2025-10-03T00:07:20Z"
     },
     {
-      "name": "nsa-site",
-      "description": "`",
-      "stars": 0,
-      "url": "https://github.com/ars2711/nsa-site",
-      "language": "HTML",
-      "pushed_at": "2025-09-15T08:09:44Z"
-    },
-    {
       "name": "portfolio",
       "description": "This is the Front-end development code for my personal portfolio site",
       "stars": 0,
       "url": "https://github.com/ars2711/portfolio",
       "language": "JavaScript",
       "pushed_at": "2025-09-15T07:46:21Z"
-    },
-    {
-      "name": "arsalan",
-      "description": null,
-      "stars": 0,
-      "url": "https://github.com/ars2711/arsalan",
-      "language": "JavaScript",
-      "pushed_at": "2025-09-09T06:22:26Z"
     }
   ],
   "source": "live",
-  "retrieved_at": "2025-10-03T06:33:41.427282+00:00",
-  "cached_at": 1759473221,
+  "retrieved_at": "2025-10-28T18:58:58.923470+00:00",
+  "cached_at": 1761677938,
   "cache_age": 0
 }

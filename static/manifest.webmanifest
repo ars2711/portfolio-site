@@ -1,12 +1,16 @@
 {
   "name": "Arsalan Afzal Portfolio",
   "short_name": "Arsalan",
-  "description": "Offline-friendly showcase of Arsalan Afzal's creative technology work, storytelling, and experiments.",
+  "description": "Professional portfolio showcasing web development, design, and software engineering projects by Arsalan Afzal - NUST student, full stack developer, and creative technologist.",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
+  "orientation": "portrait-primary",
   "background_color": "#0b1120",
   "theme_color": "#14b8a6",
   "lang": "en",
+  "dir": "ltr",
+  "categories": ["portfolio", "developer", "design", "technology"],
   "icons": [
     {
       "src": "/static/icons/icon.svg",
@@ -18,6 +22,40 @@
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "maskable"
+    },
+    {
+      "src": "/static/icons/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/static/icons/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
     }
-  ]
+  ],
+  "shortcuts": [
+    {
+      "name": "Projects",
+      "short_name": "Projects",
+      "description": "View all projects",
+      "url": "/projects"
+    },
+    {
+      "name": "Resume",
+      "short_name": "Resume",
+      "description": "Download resume",
+      "url": "/resume"
+    },
+    {
+      "name": "Contact",
+      "short_name": "Contact",
+      "description": "Get in touch",
+      "url": "/contact"
+    }
+  ],
+  "related_applications": [],
+  "prefer_related_applications": false
 }

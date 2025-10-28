@@ -1,79 +1,147 @@
 {% extends "base.html" %} {% block content %}
-<section class="py-20">
-  <div class="container max-w-5xl mx-auto px-6">
+<!-- Skills Hero Section -->
+<section
+  class="relative overflow-hidden py-24 bg-gradient-to-br from-slate-50 via-white to-slate-100 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950"
+>
+  <!-- Parallax Background -->
+  <div
+    class="scroll-parallax absolute inset-0 opacity-10"
+    data-parallax-speed="0.3"
+  >
+    <div
+      class="absolute top-20 right-20 w-96 h-96 bg-brand-500 rounded-full blur-3xl"
+    ></div>
+    <div
+      class="absolute bottom-20 left-20 w-96 h-96 bg-brand-700 rounded-full blur-3xl"
+    ></div>
+  </div>
+
+  <div class="container relative z-10 max-w-6xl mx-auto px-6">
     <header
-      class="flex flex-col md:flex-row md:items-center md:justify-between gap-6 mb-12"
+      class="flex flex-col md:flex-row md:items-end md:justify-between gap-8 mb-16"
     >
-      <div>
-        <h1 class="text-3xl font-bold">{{ t('skills.title') }}</h1>
-        <p class="text-slate-600 max-w-xl dark:text-slate-400">
+      <!-- Title -->
+      <div class="scroll-fade-in space-y-4">
+        <p
+          class="text-sm uppercase tracking-[0.3em] text-brand-600 dark:text-brand-400 font-semibold flex items-center gap-2"
+        >
+          <i class="bi bi-lightning-charge"></i>
+          Technical Expertise
+        </p>
+        <h1
+          class="scroll-text-reveal text-4xl md:text-6xl font-bold bg-gradient-to-r from-slate-900 to-slate-600 dark:from-white dark:to-slate-400 bg-clip-text text-transparent"
+          data-split-type="words"
+        >
+          {{ t('skills.title') }}
+        </h1>
+        <p class="text-lg text-slate-600 dark:text-slate-400 max-w-2xl">
           {{ t('skills.subtitle') }}
         </p>
       </div>
+
+      <!-- View Toggle -->
       <div
-        class="inline-flex items-center gap-3"
+        class="scroll-scale inline-flex items-center gap-3 bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 rounded-xl p-2 shadow-lg"
         role="group"
         aria-label="{{ t('skills.toggle.aria') }}"
       >
-        <span class="text-sm text-slate-500 dark:text-slate-400"
-          >{{ t('skills.toggle.label') }}</span
-        >
         <button
           type="button"
-          class="toggle-mode inline-flex items-center gap-2 rounded-md px-4 py-2 text-sm font-semibold shadow-sm transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40 bg-brand text-slate-950 border border-transparent hover:bg-brand/90"
+          data-cursor-hover
+          class="toggle-mode inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/40 bg-brand-500 text-white shadow-sm"
           data-mode="bars"
-          data-active-classes="bg-brand text-slate-950 border-transparent hover:bg-brand/90"
-          data-inactive-classes="border border-slate-300 bg-white/80 text-slate-700 hover:bg-slate-200 dark:border-slate-700 dark:bg-slate-900/70 dark:text-slate-200 dark:hover:bg-slate-800"
+          data-active-classes="bg-brand-500 text-white shadow-sm"
+          data-inactive-classes="text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
           aria-pressed="true"
         >
+          <i class="bi bi-bar-chart-fill"></i>
           {{ t('skills.toggle.bars') }}
         </button>
         <button
           type="button"
-          class="toggle-mode inline-flex items-center gap-2 rounded-md px-4 py-2 text-sm font-semibold shadow-sm transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40 border border-slate-300 bg-white/80 text-slate-700 hover:bg-slate-200 dark:border-slate-700 dark:bg-slate-900/70 dark:text-slate-200 dark:hover:bg-slate-800"
+          data-cursor-hover
+          class="toggle-mode inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/40 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
           data-mode="demos"
-          data-active-classes="bg-brand text-slate-950 border-transparent hover:bg-brand/90"
-          data-inactive-classes="border border-slate-300 bg-white/80 text-slate-700 hover:bg-slate-200 dark:border-slate-700 dark:bg-slate-900/70 dark:text-slate-200 dark:hover:bg-slate-800"
+          data-active-classes="bg-brand-500 text-white shadow-sm"
+          data-inactive-classes="text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
           aria-pressed="false"
         >
+          <i class="bi bi-code-square"></i>
           {{ t('skills.toggle.demos') }}
         </button>
       </div>
     </header>
 
-    <div id="skills-container" data-view="bars" class="grid gap-10">
+    <!-- Skills Grid -->
+    <div
+      id="skills-container"
+      data-view="bars"
+      class="scroll-stagger grid gap-10"
+      data-stagger-amount="0.1"
+    >
       {% for group in skill_groups %}
-      <section class="space-y-4">
-        <header>
-          <h2 class="text-2xl font-semibold">{{ group.title }}</h2>
+      <section class="scroll-stagger-item space-y-6">
+        <!-- Group Header -->
+        <header class="flex items-center gap-3">
+          <div
+            class="w-12 h-12 rounded-xl bg-brand-500/10 flex items-center justify-center"
+          >
+            <i
+              class="bi bi-{{ group.icon or 'tools' }} text-2xl text-brand-600 dark:text-brand-400"
+            ></i>
+          </div>
+          <div>
+            <h2 class="text-2xl font-bold text-slate-900 dark:text-slate-100">
+              {{ group.title }}
+            </h2>
+            <p class="text-sm text-slate-600 dark:text-slate-400">
+              {{ group.description or '' }}
+            </p>
+          </div>
         </header>
-        <div class="space-y-4">
+
+        <!-- Skills List -->
+        <div class="grid gap-4 md:grid-cols-2">
           {% for skill in group.skills %}
           <article
-            class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm dark:bg-slate-950/70 dark:border-slate-800"
+            class="group relative bg-white dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 rounded-xl p-6 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300"
             data-skill="{{ skill.name }}"
+            data-cursor-hover
           >
-            <div class="flex items-center justify-between mb-2">
+            <!-- Skill Header -->
+            <div class="flex items-center justify-between mb-3">
               <h3
-                class="text-lg font-medium text-slate-900 dark:text-slate-100"
+                class="text-lg font-bold text-slate-900 dark:text-slate-100 group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors"
               >
                 {{ skill.name }}
               </h3>
-              <span class="text-sm text-slate-500 dark:text-slate-400"
-                >{{ skill.level }}%</span
+              <span
+                class="scroll-counter text-sm font-bold text-brand-600 dark:text-brand-400"
+                data-count-to="{{ skill.level }}"
+                data-count-suffix="%"
+                data-count-duration="1.5"
               >
+                0%
+              </span>
             </div>
-            <div
-              class="bars-view h-2 w-full rounded-full overflow-hidden bg-slate-200 dark:bg-slate-800"
-            >
+
+            <!-- Progress Bar View -->
+            <div class="bars-view relative">
               <div
-                class="h-full bg-brand"
-                style="width: {{ skill.level }}%"
-                aria-hidden="true"
-              ></div>
+                class="h-2.5 w-full rounded-full overflow-hidden bg-slate-200 dark:bg-slate-800"
+              >
+                <div
+                  class="h-full bg-gradient-to-r from-brand-600 to-brand-400 transition-all duration-1000 ease-out"
+                  style="width: 0%"
+                  data-final-width="{{ skill.level }}%"
+                  aria-hidden="true"
+                ></div>
+              </div>
             </div>
+
+            <!-- Demo View (Hidden by default) -->
             <div
-              class="demos-view hidden mt-4 text-sm text-slate-600 dark:text-slate-200"
+              class="demos-view hidden mt-4 text-sm text-slate-600 dark:text-slate-200 leading-relaxed"
               aria-hidden="true"
             >
               {{ skill.demo | safe }}
@@ -86,4 +154,36 @@
     </div>
   </div>
 </section>
+
+<script>
+  // Animate progress bars on load
+  document.addEventListener("DOMContentLoaded", () => {
+    // Animate progress bars when they come into view
+    const progressBars = document.querySelectorAll("[data-final-width]");
+
+    const observerOptions = {
+      threshold: 0.5,
+      rootMargin: "0px 0px -100px 0px",
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const bar = entry.target;
+          const finalWidth = bar.dataset.finalWidth;
+
+          // Trigger animation after slight delay
+          setTimeout(() => {
+            bar.style.width = finalWidth;
+          }, 100);
+
+          observer.unobserve(bar);
+        }
+      });
+    }, observerOptions);
+
+    progressBars.forEach((bar) => observer.observe(bar));
+  });
+</script>
+
 {% endblock %}

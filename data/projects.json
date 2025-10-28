@@ -1,46 +1,222 @@
 [
   {
-    "slug": "aether-dashboard",
-    "title": "Aether Insights Dashboard",
-    "description": "A realtime command center translating product metrics into narrative-rich stories for stakeholders.",
-    "long_description": "Aether stitches together data from disparate services and renders executive-ready insights with playful motion. Arsalan led the architecture, marrying WebGL components with a resilient Flask backend.",
-    "thumbnail": "https://images.unsplash.com/photo-1517430816045-df4b7de11d1d?auto=format&fit=crop&w=800&q=80",
-    "stack": ["Flask", "PostgreSQL", "D3.js", "Three.js"],
-    "github": "https://github.com/arsalanafzal/aether-dashboard",
-    "demo": "https://aether.example.com",
-    "featured": true
+    "slug": "neobox",
+    "title": "NeoBox",
+    "description": "Your digital Swiss Army knife - A comprehensive web application with calculators, converters, note-taking, reminders, flashcards, world clocks, and more.",
+    "long_description": "NeoBox is a free and open-source productivity platform designed for students, professionals, and lifelong learners. Features include smart tools (calculators, converters, flashcards), cloud sync, privacy-first architecture, dark mode, fast performance, and offline capabilities. Built with modern web technologies and designed for accessibility.",
+    "thumbnail": "https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?auto=format&fit=crop&w=800&q=80",
+    "stack": ["Python", "Flask", "JavaScript", "Bootstrap", "SQLite"],
+    "github": "https://github.com/ars2711/neobox",
+    "demo": "https://neobox-46b9.onrender.com/",
+    "featured": true,
+    "status": "live",
+    "category": "Web Application",
+    "year": 2024,
+    "highlights": [
+      "100% free with no ads or tracking",
+      "Cloud sync for registered users",
+      "Dark mode and i18n support",
+      "Privacy-first architecture"
+    ]
   },
   {
-    "slug": "synesthesia-lab",
-    "title": "Synesthesia Lab",
-    "description": "An immersive audio-visual playground blending GSAP choreography with generative shaders.",
-    "long_description": "Synesthesia Lab invites users to compose moods. Arsalan experimented with GLSL shaders and multi-sensory storytelling to build this playful prototype.",
-    "thumbnail": "https://images.unsplash.com/photo-1518779578993-ec3579fee39f?auto=format&fit=crop&w=800&q=80",
-    "stack": ["Three.js", "WebAudio", "GSAP", "Vite"],
-    "github": "https://github.com/arsalanafzal/synesthesia-lab",
-    "demo": "https://synesthesia.example.com",
-    "featured": true
+    "slug": "nust-nsa",
+    "title": "NUST Society of Artificial Intelligence",
+    "description": "Official website for NUST's premier AI society featuring recruitment system, team portfolios, and project showcases.",
+    "long_description": "Command Center for NSA - Pakistan's next generation of AI builders, researchers, and visionaries. Features comprehensive recruitment timelines, directorate structures, portfolio breakdowns, and cultural showcases. Built with modern design patterns including glassmorphism, command-line aesthetics, and interactive UI elements.",
+    "thumbnail": "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=800&q=80",
+    "stack": ["HTML", "CSS", "JavaScript", "Firebase Hosting"],
+    "github": "https://github.com/ars2711/nust-nsa",
+    "demo": "https://nust-nsa.web.app/",
+    "featured": true,
+    "status": "live",
+    "category": "Organization Website",
+    "year": 2025,
+    "highlights": [
+      "Interactive recruitment system with timeline",
+      "75% members publish research papers",
+      "Complete directorate and portfolio breakdown",
+      "Command-line inspired design"
+    ]
   },
   {
-    "slug": "atlas-onboarding",
-    "title": "Atlas Onboarding Journey",
-    "description": "A narrative onboarding experience guiding enterprise teams through a new analytics platform.",
-    "long_description": "Atlas Onboarding pairs conversational UX with automation to help teams adopt tooling faster. Arsalan orchestrated the experience across channels.",
-    "thumbnail": "https://images.unsplash.com/photo-1523475472560-d2df97ec485c?auto=format&fit=crop&w=800&q=80",
-    "stack": ["Next.js", "AWS Lambda", "Storybook", "Notion API"],
-    "github": "https://github.com/arsalanafzal/atlas-onboarding",
-    "demo": "https://atlas.example.com",
-    "featured": true
+    "slug": "ai-bias-analyzer",
+    "title": "AI Bias Analyzer",
+    "description": "Advanced dataset processing tool designed to detect and eliminate biases in AI training data.",
+    "long_description": "Professional AI bias detection and elimination platform. Upload CSV or Excel datasets and receive comprehensive bias analysis with actionable recommendations. Features drag-and-drop file upload, real-time statistics, and accurate bias identification. Collaboration project showcasing data science and ethical AI principles.",
+    "thumbnail": "https://images.unsplash.com/photo-1555949963-aa79dcee981c?auto=format&fit=crop&w=800&q=80",
+    "stack": ["Python", "Pandas", "JavaScript", "Firebase"],
+    "github": "https://github.com/ars2711/ai-bias-analyzer",
+    "demo": "https://ai-bias-site.web.app/",
+    "featured": true,
+    "status": "completed",
+    "category": "AI/ML Tool",
+    "year": 2024,
+    "highlights": [
+      "990+ files tested",
+      "657 biases successfully removed",
+      "98% accuracy rate",
+      "Drag-and-drop interface"
+    ]
   },
   {
-    "slug": "murmur-ai",
-    "title": "Murmur AI Copilot",
-    "description": "An AI-assisted note-taking companion that visualizes ideas as living systems.",
-    "long_description": "Murmur AI transforms meeting notes into living knowledge maps. Arsalan led product prototyping, blending LLMs with mindful UI.",
-    "thumbnail": "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=80",
-    "stack": ["FastAPI", "LangChain", "Redis", "Svelte"],
-    "github": "https://github.com/arsalanafzal/murmur-ai",
-    "demo": "https://murmur.example.com",
-    "featured": false
+    "slug": "pixelbyte-nft",
+    "title": "PixelByte NFT Platform",
+    "description": "Professional NFT creation and marketplace platform with AI-powered art generation.",
+    "long_description": "PixelByte is a comprehensive NFT platform featuring AI-assisted art creation, marketplace integration, and community features. Over 3 years of experience, 1000+ unique NFTs created, with successful sales and charitable donations. Features include artist-led approach, meticulous quality control, and multi-marketplace support.",
+    "thumbnail": "https://images.unsplash.com/photo-1620641788421-7a1c342ea42e?auto=format&fit=crop&w=800&q=80",
+    "stack": ["JavaScript", "Web3.js", "AI Tools", "Firebase"],
+    "github": "https://github.com/ars2711/pixelbyte",
+    "demo": "https://pixel-b.web.app/",
+    "featured": false,
+    "status": "live",
+    "category": "Blockchain/NFT",
+    "year": 2022,
+    "highlights": [
+      "3000+ NFTs crafted",
+      "1000+ successfully sold",
+      "300+ donated to charity",
+      "AI-powered art generation"
+    ]
+  },
+  {
+    "slug": "jis-mun-2023",
+    "title": "JIS Model UN 2023",
+    "description": "Official website for Jubail International School's first on-campus Model United Nations conference.",
+    "long_description": "Comprehensive event management platform for JIS MUN 2023 conference featuring committee information, registration system, agenda details, and team showcases. Designed with professional MUN aesthetics including dark themes, diplomatic color schemes, and structured information architecture. Successfully facilitated a two-day conference addressing global recession challenges.",
+    "thumbnail": "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=800&q=80",
+    "stack": ["HTML", "CSS", "JavaScript", "Firebase"],
+    "github": "https://github.com/ars2711/jis-mun23",
+    "demo": "https://jis-mun23.web.app/",
+    "featured": false,
+    "status": "completed",
+    "category": "Event Website",
+    "year": 2023,
+    "highlights": [
+      "First on-campus MUN event",
+      "5 major committees (ICJ, UNHRC, OPEC, IMF, UNSC)",
+      "Complete registration and agenda system",
+      "Professional diplomatic design"
+    ]
+  },
+  {
+    "slug": "jis-grade-11",
+    "title": "JIS Grade 11 Portal",
+    "description": "Interactive class portal featuring projects, NFTs, gallery, achievements, and testimonials.",
+    "long_description": "Comprehensive student portal for Jubail International School Grade 11 class. Features include project showcases, NFT collections, photo galleries, achievement tracking, testimonial sections, and contact systems. Built with focus on equality, excellence, and student collaboration.",
+    "thumbnail": "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=800&q=80",
+    "stack": ["HTML", "CSS", "JavaScript", "Firebase"],
+    "github": "https://github.com/ars2711/jis-grade11",
+    "demo": "https://jis-grade11.web.app/",
+    "featured": false,
+    "status": "completed",
+    "category": "Educational Portal",
+    "year": 2022,
+    "highlights": [
+      "Multi-section portal (NFTs, Projects, Gallery)",
+      "Achievement tracking system",
+      "Testimonials and member profiles",
+      "Focus on equality and excellence"
+    ]
+  },
+  {
+    "slug": "jis-grade-12",
+    "title": "JIS Grade 12 Portal",
+    "description": "Advanced class management system with members directory, documents, timeline, chat, and donation features.",
+    "long_description": "Feature-rich portal for Grade 12 students at Jubail International School. Includes comprehensive member directory with quotes and roles, document management, interactive timeline, real-time chat, donation system, event calendar, countdown timers, and integrated games. Represents the 'Grade of Formulated Destinies' with 27 students and a 97% class average.",
+    "thumbnail": "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=800&q=80",
+    "stack": ["HTML", "CSS", "JavaScript", "Firebase", "Real-time Database"],
+    "github": "https://github.com/ars2711/jis-grade12",
+    "demo": "https://jis-grade12.web.app/",
+    "featured": false,
+    "status": "completed",
+    "category": "Educational Portal",
+    "year": 2023,
+    "highlights": [
+      "27 student profiles with custom quotes",
+      "Real-time chat integration",
+      "Highest score: 99",
+      "Built-in games and countdown timers"
+    ]
+  },
+  {
+    "slug": "jis-2023-yearbook",
+    "title": "JIS 2023 Digital Yearbook",
+    "description": "Interactive digital yearbook celebrating 'The Class of Excellence' with modern design.",
+    "long_description": "Digital yearbook platform celebrating the achievements and memories of JIS Class of 2023. Features elegant typography, smooth scrolling, interactive galleries, student timelines, and multimedia integration. Built with focus on endurance, excellence, and the spirit of learning.",
+    "thumbnail": "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=800&q=80",
+    "stack": ["HTML", "CSS", "JavaScript", "Firebase"],
+    "github": "https://github.com/ars2711/jis2023",
+    "demo": "https://jis2023.web.app/",
+    "featured": false,
+    "status": "completed",
+    "category": "Digital Yearbook",
+    "year": 2023,
+    "highlights": [
+      "Interactive timeline exploration",
+      "Gallery and video integration",
+      "Elegant typography and design",
+      "Celebration of excellence"
+    ]
+  },
+  {
+    "slug": "posh-attire",
+    "title": "POSH Attire",
+    "description": "E-commerce platform for premium clothing manufacturer in Sialkot, Pakistan specializing in custom apparel.",
+    "long_description": "Professional e-commerce website for POSH Attire®, a prominent clothing supplier and manufacturer in Sialkot, Punjab, Pakistan. Features collections for hoodies, sweatshirts, trousers, t-shirts, beanies, and pants. Emphasizes timeless elegance, meticulous craftsmanship, and the fusion of tradition with contemporary trends. Includes pricing in USD with PKR calculations and geographic location integration.",
+    "thumbnail": "https://images.unsplash.com/photo-1558769132-cb1aea9c7fe6?auto=format&fit=crop&w=800&q=80",
+    "stack": ["HTML", "CSS", "JavaScript", "Firebase", "Google Maps API"],
+    "github": "https://github.com/ars2711/posh-attire",
+    "demo": "https://posh-attire.web.app/",
+    "featured": false,
+    "status": "live",
+    "category": "E-commerce",
+    "year": 2024,
+    "highlights": [
+      "6 product categories",
+      "Dual currency support (USD/PKR)",
+      "Geographic location integration",
+      "Premium quality focus"
+    ]
+  },
+  {
+    "slug": "nust-weather",
+    "title": "NUST Weather Dashboard",
+    "description": "Comprehensive weather application with real-time data, air quality metrics, and UV index tracking.",
+    "long_description": "Advanced weather monitoring dashboard providing real-time weather information including temperature, humidity, wind speed, pressure, UV index, and comprehensive air quality data. Features AQI levels, CO2 content, pollen levels, driving visibility, pollution sources, improvement tips, vulnerable group warnings, and indoor air quality device recommendations.",
+    "thumbnail": "https://images.unsplash.com/photo-1504608524841-42fe6f032b4b?auto=format&fit=crop&w=800&q=80",
+    "stack": ["HTML", "CSS", "JavaScript", "Weather API", "Firebase"],
+    "github": "https://github.com/ars2711/nust-weather",
+    "demo": "https://nust-weather-site.web.app/",
+    "featured": false,
+    "status": "live",
+    "category": "Weather App",
+    "year": 2024,
+    "highlights": [
+      "Real-time weather data",
+      "Air quality index monitoring",
+      "UV index and health tips",
+      "Dark mode support"
+    ]
+  },
+  {
+    "slug": "blog-template",
+    "title": "Personal Blog Template",
+    "description": "Clean and modern blog template for content creators and writers.",
+    "long_description": "Minimalist blog template featuring responsive design, clean typography, and easy navigation. Built for bloggers and writers with sections for home, about, projects, awards, and contact. Features placeholder content ready for customization and deployment.",
+    "thumbnail": "https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=800&q=80",
+    "stack": ["HTML", "CSS", "JavaScript", "Firebase"],
+    "github": "https://github.com/ars2711/blog-template",
+    "demo": "https://blog-template1.web.app/",
+    "featured": false,
+    "status": "completed",
+    "category": "Template",
+    "year": 2023,
+    "highlights": [
+      "Responsive design",
+      "Clean typography",
+      "Easy customization",
+      "Quick deployment ready"
+    ]
   }
 ]

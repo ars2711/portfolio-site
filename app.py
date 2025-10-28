@@ -22,7 +22,16 @@ from flask import (
     send_from_directory,
     url_for,
 )
-from flask_socketio import SocketIO, emit, join_room, leave_room
+
+# Make SocketIO optional for build process
+try:
+    from flask_socketio import SocketIO, emit, join_room, leave_room
+    SOCKETIO_AVAILABLE = True
+except ImportError:
+    SOCKETIO_AVAILABLE = False
+    print("Warning: flask-socketio not available. Real-time features disabled.")
+
+import os
 import segno
 
 try:
@@ -33,7 +42,11 @@ except ImportError:  # pragma: no cover
 app = Flask(__name__)
 app.secret_key = "change-me-arsalan-portfolio"
 
-socketio = SocketIO(app, cors_allowed_origins="*")
+# Initialize SocketIO only if available
+if SOCKETIO_AVAILABLE:
+    socketio = SocketIO(app, cors_allowed_origins="*")
+else:
+    socketio = None
 
 BASE_DIR = Path(__file__).resolve().parent
 PROJECTS_PATH = BASE_DIR / "data" / "projects.json"

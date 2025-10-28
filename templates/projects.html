@@ -1,54 +1,277 @@
-{% extends "base.html" %} {% block content %}
-<section class="py-20">
-  <div class="container max-w-6xl mx-auto px-6">
-    <header class="mb-12 text-center">
-      <h1 class="text-3xl md:text-4xl font-bold">
+{% extends "base.html" %} 
+
+{% block extra_head %}
+<style>
+  @keyframes statusPulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+  }
+  .status-live { animation: statusPulse 2s ease-in-out infinite; }
+  .project-card {
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .project-card:hover {
+    transform: translateY(-8px) scale(1.02);
+  }
+  .project-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: inherit;
+    padding: 2px;
+    background: linear-gradient(135deg, rgba(20, 184, 166, 0.5), rgba(236, 72, 153, 0.5));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+  .project-card:hover::before {
+    opacity: 1;
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="relative overflow-hidden py-20 bg-gradient-to-b from-slate-50 via-white to-slate-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950">
+  <!-- Background Pattern -->
+  <div class="absolute inset-0 opacity-[0.02] dark:opacity-[0.05]" style="background-image: url('data:image/svg+xml,<svg width=\"60\" height=\"60\" xmlns=\"http://www.w3.org/2000/svg\"><defs><pattern id=\"grid\" width=\"60\" height=\"60\" patternUnits=\"userSpaceOnUse\"><path d=\"M 60 0 L 0 0 0 60\" fill=\"none\" stroke=\"gray\" stroke-width=\"1\"/></pattern></defs><rect width=\"100%\" height=\"100%\" fill=\"url(%23grid)\" /></svg>')"></div>
+  
+  <div class="container max-w-7xl mx-auto px-6 relative z-10">
+    <!-- Header Section -->
+    <header class="mb-16 text-center animate-fade-in">
+      <div class="inline-flex items-center gap-2 mb-4 px-4 py-2 rounded-full bg-brand-50 dark:bg-brand-900/20 border border-brand-200 dark:border-brand-800/30">
+        <i class="bi bi-code-square text-brand-600 dark:text-brand-400"></i>
+        <span class="text-sm font-semibold text-brand-700 dark:text-brand-300 tracking-wide">Portfolio</span>
+      </div>
+      <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold bg-gradient-to-r from-slate-900 via-brand-700 to-slate-900 dark:from-slate-100 dark:via-brand-400 dark:to-slate-100 bg-clip-text text-transparent mb-6">
         {{ t('projects_page.title') }}
       </h1>
-      <p class="text-slate-600 max-w-2xl mx-auto dark:text-slate-400">
+      <p class="text-lg md:text-xl text-slate-600 max-w-3xl mx-auto leading-relaxed dark:text-slate-300">
         {{ t('projects_page.subtitle') }}
       </p>
+      
+      <!-- Filter Pills -->
+      <div class="mt-8 flex flex-wrap justify-center gap-3">
+        <button data-filter="all" class="filter-btn active px-5 py-2.5 rounded-full font-medium text-sm transition-all bg-brand-500 text-white hover:bg-brand-600 shadow-lg shadow-brand-500/30" data-magnetic>
+          <i class="bi bi-grid-3x3-gap mr-2"></i>All Projects
+        </button>
+        <button data-filter="live" class="filter-btn px-5 py-2.5 rounded-full font-medium text-sm transition-all bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-brand-50 dark:hover:bg-brand-900/20 border border-slate-200 dark:border-slate-700" data-magnetic>
+          <i class="bi bi-broadcast text-green-500 mr-2"></i>Live
+        </button>
+        <button data-filter="completed" class="filter-btn px-5 py-2.5 rounded-full font-medium text-sm transition-all bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-brand-50 dark:hover:bg-brand-900/20 border border-slate-200 dark:border-slate-700" data-magnetic>
+          <i class="bi bi-check-circle text-blue-500 mr-2"></i>Completed
+        </button>
+        <button data-filter="featured" class="filter-btn px-5 py-2.5 rounded-full font-medium text-sm transition-all bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-brand-50 dark:hover:bg-brand-900/20 border border-slate-200 dark:border-slate-700" data-magnetic>
+          <i class="bi bi-star-fill text-yellow-500 mr-2"></i>Featured
+        </button>
+      </div>
     </header>
 
-    <div class="grid gap-8 md:grid-cols-2 xl:grid-cols-3" aria-live="polite">
+    <!-- Projects Grid -->
+    <div class="grid gap-8 md:grid-cols-2 xl:grid-cols-3" id="projects-grid" aria-live="polite">
       {% for project in all_projects %}
       <article
-        class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-lg shadow-slate-200/60 flex flex-col transition dark:bg-slate-950/70 dark:border-slate-800 dark:shadow-slate-950/40"
+        class="project-card relative bg-white dark:bg-slate-900/80 backdrop-blur rounded-3xl overflow-hidden shadow-xl shadow-slate-200/60 dark:shadow-slate-950/40 flex flex-col border border-slate-100 dark:border-slate-800"
         data-sound-key="hover"
+        data-status="{{ project.status }}"
+        data-featured="{{ 'true' if project.featured else 'false' }}"
+        data-category="{{ project.category }}"
       >
-        <img
-          src="{{ project.thumbnail }}"
-          alt="Thumbnail for {{ project.title }}"
-          class="h-44 w-full object-cover"
-        />
+        <!-- Image with Overlay -->
+        <div class="relative h-52 overflow-hidden group/img">
+          <img
+            src="{{ project.thumbnail }}"
+            alt="{{ project.title }} preview"
+            class="h-full w-full object-cover transition-transform duration-700 group-hover/img:scale-110"
+            loading="lazy"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/40 to-transparent opacity-60 group-hover/img:opacity-80 transition-opacity"></div>
+          
+          <!-- Status Badge -->
+          <div class="absolute top-4 left-4 flex items-center gap-2 px-3 py-1.5 rounded-full backdrop-blur-md {{ 'bg-green-500/90' if project.status == 'live' else 'bg-blue-500/90' }} shadow-lg">
+            {% if project.status == 'live' %}
+              <span class="w-2 h-2 rounded-full bg-white status-live"></span>
+              <span class="text-xs font-semibold text-white uppercase tracking-wide">Live</span>
+            {% else %}
+              <i class="bi bi-check-circle-fill text-white text-xs"></i>
+              <span class="text-xs font-semibold text-white uppercase tracking-wide">Completed</span>
+            {% endif %}
+          </div>
+          
+          <!-- Featured Badge -->
+          {% if project.featured %}
+          <div class="absolute top-4 right-4 w-10 h-10 rounded-full bg-yellow-500/90 backdrop-blur-md shadow-lg flex items-center justify-center animate-glow">
+            <i class="bi bi-star-fill text-white"></i>
+          </div>
+          {% endif %}
+          
+          <!-- Year Badge -->
+          <div class="absolute bottom-4 left-4 px-3 py-1 rounded-full bg-slate-900/80 backdrop-blur-md border border-slate-700/50">
+            <span class="text-xs font-semibold text-slate-200">{{ project.year }}</span>
+          </div>
+        </div>
+
+        <!-- Content -->
         <div class="p-6 flex-1 flex flex-col">
-          <h2 class="text-xl font-semibold mb-3">{{ project.title }}</h2>
-          <p class="text-sm text-slate-600 flex-1 dark:text-slate-400">
+          <!-- Category -->
+          <div class="mb-3">
+            <span class="inline-flex items-center gap-1.5 text-xs font-medium text-brand-600 dark:text-brand-400">
+              <i class="bi bi-folder"></i>
+              {{ project.category }}
+            </span>
+          </div>
+          
+          <h2 class="text-xl font-bold mb-3 text-slate-900 dark:text-slate-100 line-clamp-2">
+            {{ project.title }}
+          </h2>
+          
+          <p class="text-sm text-slate-600 dark:text-slate-400 flex-1 mb-4 line-clamp-3 leading-relaxed">
             {{ project.description }}
           </p>
-          <div class="mt-4 flex flex-wrap gap-2">
-            {% for tech in project.stack[:5] %}
-            <span
-              class="inline-flex items-center text-xs px-2 py-1 bg-slate-100 border border-slate-200 rounded-full text-slate-600 dark:bg-slate-900 dark:border-slate-700 dark:text-slate-200"
-              >{{ tech }}</span
-            >
+          
+          <!-- Tech Stack -->
+          <div class="mb-5 flex flex-wrap gap-2">
+            {% for tech in project.stack[:4] %}
+            <span class="inline-flex items-center text-xs px-2.5 py-1 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-700 dark:text-slate-300 font-medium">
+              {{ tech }}
+            </span>
+            {% endfor %}
+            {% if project.stack|length > 4 %}
+            <span class="inline-flex items-center text-xs px-2.5 py-1 bg-brand-50 dark:bg-brand-900/20 border border-brand-200 dark:border-brand-800/30 rounded-lg text-brand-700 dark:text-brand-300 font-medium">
+              +{{ project.stack|length - 4 }} more
+            </span>
+            {% endif %}
+          </div>
+
+          <!-- Highlights -->
+          {% if project.highlights %}
+          <div class="mb-5 space-y-1.5">
+            {% for highlight in project.highlights[:2] %}
+            <div class="flex items-start gap-2 text-xs text-slate-600 dark:text-slate-400">
+              <i class="bi bi-check2 text-brand-500 mt-0.5"></i>
+              <span>{{ highlight }}</span>
+            </div>
             {% endfor %}
           </div>
-          <a
-            href="{{ url_for('project_detail', slug=project.slug) }}"
-            class="mt-6 inline-flex items-center gap-2 text-sm text-brand font-medium hover:gap-3 transition-all"
-          >
-            {{ t('projects_page.view_case_study') }}
-            <span aria-hidden="true">→</span>
-          </a>
+          {% endif %}
+          
+          <!-- Action Buttons -->
+          <div class="flex gap-3">
+            {% if project.github %}
+            <a
+              href="{{ project.github }}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-sm border-2 border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-300 hover:border-brand-500 hover:text-brand-600 dark:hover:text-brand-400 hover:bg-brand-50 dark:hover:bg-brand-900/20 transition-all group"
+              data-magnetic
+              aria-label="View {{ project.title }} on GitHub"
+            >
+              <i class="bi bi-github text-lg"></i>
+              <span class="hidden sm:inline">Code</span>
+            </a>
+            {% endif %}
+            
+            {% if project.demo %}
+            <a
+              href="{{ project.demo }}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-sm bg-brand-500 text-white hover:bg-brand-600 shadow-lg shadow-brand-500/30 hover:shadow-brand-500/50 transition-all group animate-glow"
+              data-magnetic
+              aria-label="View {{ project.title }} live demo"
+            >
+              <i class="bi bi-box-arrow-up-right text-lg group-hover:rotate-12 transition-transform"></i>
+              <span class="hidden sm:inline">Live</span>
+            </a>
+            {% endif %}
+            
+            <a
+              href="{{ url_for('project_detail', slug=project.slug) }}"
+              class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-sm bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all group"
+              data-magnetic
+              aria-label="View {{ project.title }} case study"
+            >
+              <i class="bi bi-info-circle text-lg"></i>
+              <span class="hidden sm:inline">Details</span>
+            </a>
+          </div>
         </div>
       </article>
       {% else %}
-      <p class="text-slate-500 col-span-full dark:text-slate-400">
-        {{ t('projects_page.empty') }}
-      </p>
+      <div class="col-span-full text-center py-20">
+        <i class="bi bi-inbox text-6xl text-slate-300 dark:text-slate-700 mb-4"></i>
+        <p class="text-slate-500 dark:text-slate-400 text-lg">
+          {{ t('projects_page.empty') }}
+        </p>
+      </div>
       {% endfor %}
     </div>
+
+    <!-- Load More (Future Enhancement) -->
+    {% if all_projects|length > 9 %}
+    <div class="mt-12 text-center">
+      <button class="px-8 py-3 rounded-full bg-white dark:bg-slate-800 border-2 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 font-semibold hover:border-brand-500 hover:text-brand-600 dark:hover:text-brand-400 transition-all" data-magnetic>
+        <i class="bi bi-arrow-down-circle mr-2"></i>
+        Load More Projects
+      </button>
+    </div>
+    {% endif %}
   </div>
 </section>
+
+<script>
+  // Project Filtering
+  document.addEventListener('DOMContentLoaded', () => {
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('.project-card');
+    
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.filter;
+        
+        // Update active state
+        filterBtns.forEach(b => b.classList.remove('active', 'bg-brand-500', 'text-white', 'shadow-lg', 'shadow-brand-500/30'));
+        filterBtns.forEach(b => b.classList.add('bg-white', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-300', 'border', 'border-slate-200', 'dark:border-slate-700'));
+        btn.classList.add('active', 'bg-brand-500', 'text-white', 'shadow-lg', 'shadow-brand-500/30');
+        btn.classList.remove('bg-white', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-300', 'border', 'border-slate-200', 'dark:border-slate-700');
+        
+        // Filter projects
+        projectCards.forEach(card => {
+          const status = card.dataset.status;
+          const featured = card.dataset.featured;
+          
+          let shouldShow = false;
+          
+          if (filter === 'all') {
+            shouldShow = true;
+          } else if (filter === 'featured') {
+            shouldShow = featured === 'true';
+          } else {
+            shouldShow = status === filter;
+          }
+          
+          if (shouldShow) {
+            card.style.display = 'flex';
+            setTimeout(() => {
+              card.style.opacity = '1';
+              card.style.transform = 'translateY(0)';
+            }, 10);
+          } else {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            setTimeout(() => {
+              card.style.display = 'none';
+            }, 300);
+          }
+        });
+        
+        window.SoundBoard?.play?.('toggle');
+      });
+    });
+  });
+</script>
 {% endblock %}

@@ -52,7 +52,7 @@
       </h2>
     </div>
     <div class="space-y-8">
-      {% for item in sections.experience.items %}
+      {% for item in sections.experience['items'] %}
       <article
         class="rounded-3xl border border-slate-200 bg-white/80 p-6 shadow-lg shadow-slate-200/40 dark:border-slate-800 dark:bg-slate-950/50 dark:shadow-slate-950/40"
       >
@@ -98,7 +98,7 @@
         {{ sections.education.title }}
       </h2>
       <ul class="space-y-4">
-        {% for edu in sections.education.items %}
+        {% for edu in sections.education['items'] %}
         <li
           class="rounded-3xl border border-slate-200 bg-white/80 p-6 shadow-md shadow-slate-200/30 dark:border-slate-800 dark:bg-slate-950/40 dark:shadow-slate-950/40"
         >
@@ -123,7 +123,7 @@
         {{ sections.recognition.title }}
       </h2>
       <ul class="space-y-3 text-sm text-slate-600 dark:text-slate-300">
-        {% for badge in sections.recognition.items %}
+        {% for badge in sections.recognition['items'] %}
         <li
           class="inline-flex items-center gap-2 rounded-full border border-brand/40 bg-brand/10 px-3 py-2 text-brand"
         >
@@ -142,7 +142,7 @@
       {{ sections.toolkit.title }}
     </h2>
     <div class="flex flex-wrap gap-3">
-      {% for tool in sections.toolkit.items %}
+      {% for tool in sections.toolkit['items'] %}
       <span
         class="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 shadow-sm dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200"
         >{{ tool }}</span

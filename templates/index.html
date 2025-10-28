@@ -1,148 +1,463 @@
-{% extends "base.html" %} {% block content %}
-<section class="relative overflow-hidden">
-  <div
-    class="container max-w-6xl mx-auto px-6 pt-24 pb-32 grid md:grid-cols-2 gap-16 items-center"
-  >
-    <div>
-      <p class="text-sm uppercase tracking-widest text-brand mb-4">
-        {{ t('home.hero.kicker') }}
-      </p>
-      <h1
-        class="text-4xl md:text-5xl font-bold leading-tight mb-6"
-        data-animate="fade-up"
-      >
-        {{ t('home.hero.title') }}
-      </h1>
-      <p
-        class="text-lg text-slate-600 mb-8 max-w-xl dark:text-slate-200"
-        data-animate="fade-up"
-        data-delay="0.1"
-      >
-        {{ t('home.hero.subtitle') }}
-      </p>
-      <div class="flex flex-wrap gap-4" data-animate="fade-up" data-delay="0.2">
-        <a
-          href="{{ url_for('projects') }}"
-          class="bg-brand text-slate-950 px-6 py-3 rounded-md font-semibold shadow-lg shadow-brand/30 hover:bg-brand/90 focus:outline-none focus:ring-2 focus:ring-brand"
+{% extends "base.html" %} {% block extra_head %}
+<script src="{{ url_for('static', filename='js/hero-3d.js') }}" defer></script>
+<style>
+  #three-hero {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+  }
+</style>
+{% endblock %} {% block content %}
+<!-- 3D Hero Section with Interactive Background -->
+<section
+  class="relative overflow-hidden min-h-screen flex items-center bg-gradient-to-br from-slate-900 via-slate-950 to-slate-900"
+>
+  <!-- Three.js 3D Background -->
+  <div id="three-hero"></div>
+
+  <!-- Hero Content -->
+  <div class="container relative z-10 max-w-6xl mx-auto px-6 py-32">
+    <div class="grid md:grid-cols-2 gap-16 items-center">
+      <!-- Left Column: Text Content -->
+      <div class="space-y-8">
+        <!-- Kicker -->
+        <p
+          class="scroll-fade-in text-sm uppercase tracking-widest text-brand-400 font-semibold"
         >
-          {{ t('home.hero.primary_cta') }}
-        </a>
-        <a
-          href="{{ url_for('contact') }}"
-          class="border border-slate-300 px-6 py-3 rounded-md font-semibold text-slate-700 hover:border-brand hover:text-brand focus:outline-none focus:ring-2 focus:ring-brand/40 dark:border-slate-700 dark:text-slate-200"
+          {{ t('home.hero.kicker') }}
+        </p>
+
+        <!-- Main Heading with Text Reveal -->
+        <h1
+          class="scroll-text-reveal text-5xl md:text-6xl lg:text-7xl font-bold leading-tight text-white"
+          data-split-type="words"
         >
-          {{ t('home.hero.secondary_cta') }}
-        </a>
-        <a
-          href="{{ url_for('stats') }}"
-          class="border border-slate-300 px-6 py-3 rounded-md font-semibold text-slate-700 hover:border-brand hover:text-brand focus:outline-none focus:ring-2 focus:ring-brand/40 dark:border-slate-700 dark:text-slate-200"
+          {{ t('home.hero.title') }}
+        </h1>
+
+        <!-- Subtitle -->
+        <p
+          class="scroll-fade-in text-lg md:text-xl text-slate-300 max-w-xl leading-relaxed"
         >
-          {{ t('home.hero.tertiary_cta') }}
-        </a>
-        <a
-          href="{{ url_for('resume') }}"
-          class="border border-transparent px-6 py-3 rounded-md font-semibold text-slate-700 hover:text-brand focus:outline-none focus:ring-2 focus:ring-brand/40 dark:text-slate-200"
+          {{ t('home.hero.subtitle') }}
+        </p>
+
+        <!-- CTA Buttons -->
+        <div
+          class="scroll-stagger flex flex-wrap gap-4"
+          data-stagger-amount="0.15"
         >
-          {{ t('home.hero.resume_cta') }}
-        </a>
+          <a
+            href="{{ url_for('projects') }}"
+            data-cursor-hover
+            data-magnetic
+            class="scroll-stagger-item group relative bg-brand-500 text-white px-8 py-4 rounded-xl font-semibold shadow-lg shadow-brand-500/30 hover:shadow-brand-500/50 transition-all duration-300 overflow-hidden"
+          >
+            <span class="relative z-10 flex items-center gap-2">
+              <i class="bi bi-folder"></i>
+              {{ t('home.hero.primary_cta') }}
+            </span>
+            <div
+              class="absolute inset-0 bg-gradient-to-r from-brand-600 to-brand-400 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+            ></div>
+          </a>
+
+          <a
+            href="{{ url_for('contact') }}"
+            data-cursor-hover
+            data-magnetic
+            class="scroll-stagger-item group border-2 border-brand-500/50 hover:border-brand-400 px-8 py-4 rounded-xl font-semibold text-white hover:bg-brand-500/10 transition-all duration-300"
+          >
+            <span class="flex items-center gap-2">
+              <i class="bi bi-envelope"></i>
+              {{ t('home.hero.secondary_cta') }}
+            </span>
+          </a>
+
+          <a
+            href="{{ url_for('resume') }}"
+            data-cursor-hover
+            data-magnetic
+            class="scroll-stagger-item group px-8 py-4 rounded-xl font-semibold text-slate-300 hover:text-brand-400 transition-all duration-300"
+          >
+            <span class="flex items-center gap-2">
+              <i class="bi bi-file-earmark-text"></i>
+              {{ t('home.hero.resume_cta') }}
+            </span>
+          </a>
+        </div>
+
+        <!-- Stats Counter -->
+        <div
+          class="scroll-stagger grid grid-cols-3 gap-8 pt-8 border-t border-slate-700/50"
+        >
+          <div class="scroll-stagger-item text-center md:text-left">
+            <div
+              class="scroll-counter text-3xl md:text-4xl font-bold text-brand-400"
+              data-count-to="15"
+              data-count-suffix="+"
+            >
+              0+
+            </div>
+            <div class="text-sm text-slate-400 mt-1">Projects</div>
+          </div>
+          <div class="scroll-stagger-item text-center md:text-left">
+            <div
+              class="scroll-counter text-3xl md:text-4xl font-bold text-brand-400"
+              data-count-to="5"
+              data-count-suffix="+"
+            >
+              0+
+            </div>
+            <div class="text-sm text-slate-400 mt-1">Years Experience</div>
+          </div>
+          <div class="scroll-stagger-item text-center md:text-left">
+            <div
+              class="scroll-counter text-3xl md:text-4xl font-bold text-brand-400"
+              data-count-to="100"
+              data-count-suffix="%"
+            >
+              0%
+            </div>
+            <div class="text-sm text-slate-400 mt-1">Satisfaction</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Interactive 3D Widget -->
+      <div class="scroll-scale relative" aria-hidden="true">
+        <div
+          id="three-widget"
+          class="w-full aspect-square rounded-3xl border border-brand-500/30 bg-slate-900/50 backdrop-blur-sm shadow-2xl shadow-brand-500/20"
+        ></div>
+
+        <!-- Decorative Glow -->
+        <div
+          class="absolute -inset-4 bg-gradient-to-br from-brand-500/20 via-transparent to-brand-700/20 blur-3xl -z-10 animate-glow"
+        ></div>
+
+        <!-- Floating Tech Badges -->
+        <div
+          class="absolute -top-6 -right-6 bg-slate-800/90 backdrop-blur-sm border border-brand-500/30 rounded-xl px-4 py-2 shadow-lg animate-float"
+        >
+          <div class="flex items-center gap-2">
+            <i class="bi bi-code-square text-brand-400"></i>
+            <span class="text-sm font-semibold text-white">Full Stack</span>
+          </div>
+        </div>
+
+        <div
+          class="absolute -bottom-6 -left-6 bg-slate-800/90 backdrop-blur-sm border border-brand-500/30 rounded-xl px-4 py-2 shadow-lg animate-float"
+          style="animation-delay: 1s"
+        >
+          <div class="flex items-center gap-2">
+            <i class="bi bi-lightning text-brand-400"></i>
+            <span class="text-sm font-semibold text-white"
+              >Fast & Optimized</span
+            >
+          </div>
+        </div>
       </div>
     </div>
-    <div class="relative" aria-hidden="true">
-      <div
-        id="three-widget"
-        class="w-full aspect-square rounded-3xl border border-slate-200 bg-slate-100 dark:border-slate-800 dark:bg-slate-900"
-      ></div>
-      <div
-        class="absolute inset-0 -z-10 bg-gradient-to-br from-brand/10 via-white to-transparent blur-3xl dark:from-brand/30 dark:via-slate-900"
-      ></div>
+  </div>
+
+  <!-- Scroll Indicator -->
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 scroll-fade-in">
+    <div class="flex flex-col items-center gap-2 text-slate-400 animate-bounce">
+      <span class="text-xs uppercase tracking-wider">Scroll</span>
+      <i class="bi bi-chevron-down text-xl"></i>
     </div>
   </div>
 </section>
 
+<!-- Featured Projects Section with Parallax -->
 <section
-  class="bg-slate-100 border-y border-slate-200 dark:bg-slate-900/40 dark:border-slate-800"
+  class="relative bg-slate-50 dark:bg-slate-900/40 border-y border-slate-200 dark:border-slate-800 overflow-hidden"
 >
-  <div class="container max-w-6xl mx-auto px-6 py-16">
-    <div class="flex items-center justify-between mb-10">
-      <div>
-        <h2 class="text-2xl font-semibold">{{ t('home.featured.heading') }}</h2>
-        <p class="text-sm text-slate-500 dark:text-slate-400">
+  <!-- Parallax Background Element -->
+  <div
+    class="scroll-parallax absolute top-0 left-0 w-full h-full opacity-5"
+    data-parallax-speed="0.3"
+  >
+    <div
+      class="absolute top-20 right-20 w-96 h-96 bg-brand-500 rounded-full blur-3xl"
+    ></div>
+    <div
+      class="absolute bottom-20 left-20 w-96 h-96 bg-brand-700 rounded-full blur-3xl"
+    ></div>
+  </div>
+
+  <div class="container relative z-10 max-w-6xl mx-auto px-6 py-24">
+    <!-- Section Header -->
+    <div class="flex items-end justify-between mb-16 scroll-fade-in">
+      <div class="space-y-2">
+        <h2
+          class="text-4xl md:text-5xl font-bold mb-3 bg-gradient-to-r from-slate-900 to-slate-600 dark:from-white dark:to-slate-400 bg-clip-text text-transparent"
+        >
+          {{ t('home.featured.heading') }}
+        </h2>
+        <p class="text-lg text-slate-600 dark:text-slate-400">
           {{ t('home.featured.tagline') }}
         </p>
       </div>
       <a
         href="{{ url_for('projects') }}"
-        class="text-sm text-brand hover:underline"
-        >{{ t('home.featured.cta') }}</a
+        data-cursor-hover
+        class="hidden md:inline-flex items-center gap-2 text-brand-600 dark:text-brand-400 hover:gap-3 transition-all font-semibold group"
       >
+        {{ t('home.featured.cta') }}
+        <i
+          class="bi bi-arrow-right group-hover:translate-x-1 transition-transform"
+        ></i>
+      </a>
     </div>
-    <div class="grid gap-8 md:grid-cols-3" data-animate="stagger">
+
+    <!-- Projects Grid with Stagger Animation -->
+    <div
+      class="scroll-stagger grid gap-8 md:grid-cols-2 lg:grid-cols-3"
+      data-stagger-amount="0.15"
+    >
       {% for project in featured_projects %}
       <article
-        class="group bg-white/80 rounded-2xl border border-slate-200 overflow-hidden transition shadow-lg shadow-slate-200/60 dark:bg-slate-950/60 dark:border-slate-800 dark:shadow-slate-950/40"
+        class="scroll-stagger-item group bg-white dark:bg-slate-950/60 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl hover:shadow-brand-500/10"
         data-sound-key="hover"
+        data-cursor-hover
       >
-        <img
-          src="{{ project.thumbnail }}"
-          alt="Thumbnail for {{ project.title }}"
-          class="h-40 w-full object-cover"
-          loading="lazy"
-          decoding="async"
-        />
-        <div class="p-6 space-y-3">
-          <h3
-            class="text-xl font-semibold group-hover:text-brand transition-colors"
+        <!-- Project Image with Parallax -->
+        <div
+          class="scroll-image-parallax relative h-48 overflow-hidden bg-slate-100 dark:bg-slate-900"
+          data-parallax-speed="0.2"
+        >
+          <img
+            src="{{ project.thumbnail }}"
+            alt="Thumbnail for {{ project.title }}"
+            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+            loading="lazy"
+            decoding="async"
+          />
+
+          <!-- Status Badge -->
+          {% if project.status == 'live' %}
+          <div
+            class="absolute top-4 right-4 flex items-center gap-2 bg-green-500/90 backdrop-blur-sm text-white px-3 py-1 rounded-full text-xs font-semibold"
           >
-            {{ project.title }}
-          </h3>
-          <p class="text-sm text-slate-600 dark:text-slate-300">
+            <span class="w-2 h-2 bg-white rounded-full animate-pulse"></span>
+            Live
+          </div>
+          {% elif project.status == 'completed' %}
+          <div
+            class="absolute top-4 right-4 flex items-center gap-2 bg-blue-500/90 backdrop-blur-sm text-white px-3 py-1 rounded-full text-xs font-semibold"
+          >
+            <i class="bi bi-check-circle"></i>
+            Completed
+          </div>
+          {% endif %}
+
+          <!-- Featured Star -->
+          {% if project.featured %}
+          <div
+            class="absolute top-4 left-4 text-yellow-400 text-xl animate-glow"
+          >
+            <i class="bi bi-star-fill"></i>
+          </div>
+          {% endif %}
+        </div>
+
+        <!-- Project Content -->
+        <div class="p-6 space-y-4">
+          <div class="flex items-start justify-between gap-3">
+            <h3
+              class="text-xl font-bold group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors"
+            >
+              {{ project.title }}
+            </h3>
+            {% if project.year %}
+            <span
+              class="text-xs px-2 py-1 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 rounded-md font-semibold shrink-0"
+            >
+              {{ project.year }}
+            </span>
+            {% endif %}
+          </div>
+
+          <p class="text-sm text-slate-600 dark:text-slate-300 line-clamp-2">
             {{ project.description }}
           </p>
+
+          <!-- Tech Stack -->
           <div class="flex flex-wrap gap-2">
             {% for tech in project.stack[:4] %}
             <span
-              class="inline-flex items-center text-xs px-2 py-1 bg-brand/10 text-brand rounded-full border border-brand/40"
-              >{{ tech }}</span
+              class="inline-flex items-center text-xs px-2.5 py-1 bg-brand-50 dark:bg-brand-900/20 text-brand-700 dark:text-brand-400 rounded-full border border-brand-200 dark:border-brand-700/30"
             >
-            {% endfor %}
+              {{ tech }}
+            </span>
+            {% endfor %} {% if project.stack|length > 4 %}
+            <span
+              class="inline-flex items-center text-xs px-2.5 py-1 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 rounded-full"
+            >
+              +{{ project.stack|length - 4 }} more
+            </span>
+            {% endif %}
           </div>
-          <a
-            href="{{ url_for('project_detail', slug=project.slug) }}"
-            class="inline-flex items-center gap-2 text-sm text-brand group-hover:gap-3 transition-all"
-          >
-            {{ t('home.featured.link_label') }}
-            <span aria-hidden="true">→</span>
-          </a>
+
+          <!-- Action Buttons -->
+          <div class="flex gap-2 pt-2">
+            {% if project.demo %}
+            <a
+              href="{{ project.demo }}"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-cursor-hover
+              data-magnetic
+              class="flex-1 flex items-center justify-center gap-2 bg-brand-500 hover:bg-brand-600 text-white px-4 py-2.5 rounded-lg text-sm font-semibold transition-all hover:shadow-lg hover:shadow-brand-500/30"
+            >
+              <i class="bi bi-box-arrow-up-right"></i>
+              Live
+            </a>
+            {% endif %} {% if project.github %}
+            <a
+              href="{{ project.github }}"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-cursor-hover
+              data-magnetic
+              class="flex items-center justify-center gap-2 border-2 border-slate-300 dark:border-slate-700 hover:border-brand-500 dark:hover:border-brand-500 px-4 py-2.5 rounded-lg text-sm font-semibold transition-all"
+              aria-label="View {{ project.title }} on GitHub"
+            >
+              <i class="bi bi-github"></i>
+            </a>
+            {% endif %}
+          </div>
         </div>
       </article>
       {% else %}
-      <p class="text-slate-500 col-span-full dark:text-slate-400">
+      <p
+        class="text-slate-500 dark:text-slate-400 col-span-full text-center py-12"
+      >
         {{ t('home.featured.empty') }}
       </p>
+      {% endfor %}
+    </div>
+
+    <!-- Mobile View All Link -->
+    <div class="md:hidden text-center mt-12">
+      <a
+        href="{{ url_for('projects') }}"
+        data-cursor-hover
+        class="inline-flex items-center gap-2 text-brand-600 dark:text-brand-400 hover:gap-3 transition-all font-semibold group"
+      >
+        {{ t('home.featured.cta') }}
+        <i
+          class="bi bi-arrow-right group-hover:translate-x-1 transition-transform"
+        ></i>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Insights Section with Slide Animations -->
+<section
+  class="container max-w-6xl mx-auto px-6 py-24"
+  aria-labelledby="insights-title"
+>
+  <div class="grid md:grid-cols-3 gap-16">
+    <!-- Section Title -->
+    <div class="md:col-span-1 scroll-slide-left">
+      <h2
+        id="insights-title"
+        class="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-slate-900 to-slate-600 dark:from-white dark:to-slate-400 bg-clip-text text-transparent"
+      >
+        {{ t('home.insights.heading') }}
+      </h2>
+      <p class="text-slate-600 dark:text-slate-400">
+        Key principles that drive my work
+      </p>
+    </div>
+
+    <!-- Insights List -->
+    <div class="md:col-span-2 space-y-8">
+      {% for insight in insights %}
+      <div
+        class="scroll-slide-right flex gap-4 group"
+        style="transition-delay: {{ loop.index * 100 }}ms;"
+      >
+        <div
+          class="flex items-center justify-center w-12 h-12 shrink-0 rounded-xl bg-brand-500/10 text-brand-600 dark:text-brand-400 font-bold border border-brand-500/20 group-hover:bg-brand-500 group-hover:text-white transition-all duration-300"
+        >
+          {{ "%02d" | format(loop.index) }}
+        </div>
+        <div class="flex-1">
+          <h3
+            class="text-xl font-bold mb-2 text-slate-900 dark:text-slate-100 group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors"
+          >
+            {{ insight.title }}
+          </h3>
+          <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+            {{ insight.description }}
+          </p>
+        </div>
+      </div>
       {% endfor %}
     </div>
   </div>
 </section>
 
+<!-- CTA Section with Parallax Background -->
 <section
-  class="container max-w-6xl mx-auto px-6 py-16 grid md:grid-cols-3 gap-10"
-  aria-labelledby="insights-title"
+  class="relative overflow-hidden bg-gradient-to-br from-brand-600 via-brand-500 to-brand-700 text-white py-24"
 >
-  <h2 id="insights-title" class="text-2xl font-semibold md:col-span-1">
-    {{ t('home.insights.heading') }}
-  </h2>
-  <div class="md:col-span-2 space-y-8 text-slate-600 dark:text-slate-200">
-    {% for insight in insights %}
-    <div class="flex gap-3">
-      <span class="text-brand text-xl">{{ "%02d" | format(loop.index) }}</span>
-      <div>
-        <h3 class="text-lg font-semibold text-slate-900 dark:text-slate-100">
-          {{ insight.title }}
-        </h3>
-        <p>{{ insight.description }}</p>
-      </div>
+  <!-- Parallax Background Pattern -->
+  <div
+    class="scroll-parallax absolute inset-0 opacity-10"
+    data-parallax-speed="0.5"
+  >
+    <div
+      class="absolute top-0 left-0 w-full h-full"
+      style="
+        background-image: url('data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'none\' fill-rule=\'evenodd\'%3E%3Cg fill=\'%23ffffff\' fill-opacity=\'0.4\'%3E%3Cpath d=\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');
+      "
+    ></div>
+  </div>
+
+  <div class="container relative z-10 max-w-4xl mx-auto px-6 text-center">
+    <h2 class="scroll-scale text-4xl md:text-5xl font-bold mb-6">
+      Ready to Build Something Amazing?
+    </h2>
+    <p class="scroll-fade-in text-xl mb-10 text-brand-100 max-w-2xl mx-auto">
+      Let's collaborate and create exceptional digital experiences together.
+    </p>
+    <div
+      class="scroll-stagger flex flex-wrap gap-4 justify-center"
+      data-stagger-amount="0.2"
+    >
+      <a
+        href="{{ url_for('contact') }}"
+        data-cursor-hover
+        data-magnetic
+        class="scroll-stagger-item bg-white text-brand-600 px-8 py-4 rounded-xl font-bold shadow-lg hover:shadow-2xl hover:scale-105 transition-all duration-300"
+      >
+        <span class="flex items-center gap-2">
+          <i class="bi bi-send"></i>
+          Get in Touch
+        </span>
+      </a>
+      <a
+        href="{{ url_for('projects') }}"
+        data-cursor-hover
+        data-magnetic
+        class="scroll-stagger-item border-2 border-white/50 hover:border-white hover:bg-white/10 px-8 py-4 rounded-xl font-bold transition-all duration-300"
+      >
+        <span class="flex items-center gap-2">
+          <i class="bi bi-folder"></i>
+          View Projects
+        </span>
+      </a>
     </div>
-    {% endfor %}
   </div>
 </section>
 {% endblock %}
