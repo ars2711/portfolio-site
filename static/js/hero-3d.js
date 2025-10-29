@@ -12,6 +12,18 @@
 		return;
 	}
 
+	const prefersReducedMotion =
+		window.matchMedia &&
+		window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+	const isSmallViewport = window.matchMedia
+		? window.matchMedia("(max-width: 767px)").matches
+		: window.innerWidth < 768;
+
+	if (prefersReducedMotion || isSmallViewport) {
+		console.info("Skipping Three.js hero for reduced motion or small screens.");
+		return;
+	}
+
 	class ThreeHero {
 		constructor(containerId = "three-hero") {
 			this.container = document.getElementById(containerId);
@@ -30,7 +42,7 @@
 			this.currentRotation = { x: 0, y: 0 };
 
 			this.config = {
-				particleCount: 2000,
+				particleCount: 1400,
 				particleSize: 2,
 				particleColor: 0x14b8a6, // Brand teal
 				connectionDistance: 150,

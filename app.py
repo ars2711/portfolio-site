@@ -68,18 +68,23 @@ DEFAULT_LOCALE = "en"
 LANG_COOKIE = "portfolio_locale"
 
 NAV_ITEMS = [
-    {"label_key": "nav.home", "endpoint": "landing"},
-    {"label_key": "nav.about", "endpoint": "about"},
-    {"label_key": "nav.skills", "endpoint": "skills"},
-    {"label_key": "nav.projects", "endpoint": "projects"},
-    {"label_key": "nav.stats", "endpoint": "stats"},
-    {"label_key": "nav.resume", "endpoint": "resume"},
-    {"label_key": "nav.contact", "endpoint": "contact"},
+    {"label_key": "nav.home", "endpoint": "landing", "icon": "bi-house"},
+    {"label_key": "nav.about", "endpoint": "about", "icon": "bi-person"},
+    {"label_key": "nav.skills", "endpoint": "skills", "icon": "bi-kanban"},
+    {"label_key": "nav.projects", "endpoint": "projects", "icon": "bi-folder"},
+    {"label_key": "nav.stats", "endpoint": "stats", "icon": "bi-graph-up"},
+    {"label_key": "nav.resume", "endpoint": "resume", "icon": "bi-file-earmark-text"},
+    {"label_key": "nav.contact", "endpoint": "contact", "icon": "bi-envelope"},
 ]
 
 GITHUB_USERNAME = "ars2711"
 GITHUB_CACHE_TTL_SECONDS = 60 * 60  # one hour cache window
 GITHUB_TOP_REPOS = 5
+
+# Behance integration (RSS-based, no API key required)
+BEHANCE_USERNAME = "ars2711"
+BEHANCE_CACHE_PATH = BASE_DIR / "data" / "behance_cache.json"
+BEHANCE_CACHE_TTL_SECONDS = 60 * 60 * 6  # six hours
 
 DEFAULT_GITHUB_STATS: Dict[str, Any] = {
     "profile": {
@@ -450,6 +455,98 @@ def _save_github_cache(payload: Dict[str, Any]) -> None:
         pass
 
 
+def _load_behance_cache(accept_stale: bool = False) -> Optional[Dict[str, Any]]:
+    if not BEHANCE_CACHE_PATH.exists():
+        return None
+    try:
+        with BEHANCE_CACHE_PATH.open("r", encoding="utf-8") as fp:
+            data = json.load(fp)
+    except (json.JSONDecodeError, OSError):
+        return None
+
+    cached_at = data.get("cached_at")
+    if isinstance(cached_at, (int, float)):
+        age = time.time() - cached_at
+        data["cache_age"] = age
+        if age > BEHANCE_CACHE_TTL_SECONDS and not accept_stale:
+            return None
+        data.setdefault("source", "cache" if age <= BEHANCE_CACHE_TTL_SECONDS else "stale")
+        data.setdefault("retrieved_at", datetime.fromtimestamp(cached_at, tz=timezone.utc).isoformat())
+    else:
+        if not accept_stale:
+            return None
+        data.setdefault("source", "stale")
+        data.setdefault("cache_age", None)
+    return data
+
+
+def _save_behance_cache(payload: Dict[str, Any]) -> None:
+    try:
+        payload["cached_at"] = int(time.time())
+        with BEHANCE_CACHE_PATH.open("w", encoding="utf-8") as fp:
+            json.dump(payload, fp, indent=2)
+    except OSError:
+        pass
+
+
+def fetch_behance_projects(force_refresh: bool = False) -> Dict[str, Any]:
+    """Fetch recent Behance projects via RSS and cache results.
+
+    Returns a dict with keys: items (list of projects), source, retrieved_at, cache_age
+    """
+    if not force_refresh:
+        cached = _load_behance_cache()
+        if cached:
+            return cached
+
+    if requests is None:
+        fallback = _load_behance_cache(accept_stale=True) or {"items": [], "source": "fallback", "cache_age": None, "retrieved_at": datetime.now(timezone.utc).isoformat()}
+        return fallback
+
+    rss_url = f"https://www.behance.net/{BEHANCE_USERNAME}/projects.rss"
+    try:
+        resp = requests.get(rss_url, timeout=10, headers={"User-Agent": "arsalan-portfolio-app"})
+        resp.raise_for_status()
+        content = resp.content
+    except Exception:
+        fallback = _load_behance_cache(accept_stale=True) or {"items": [], "source": "fallback", "cache_age": None, "retrieved_at": datetime.now(timezone.utc).isoformat()}
+        return fallback
+
+    # Parse RSS XML
+    try:
+        import xml.etree.ElementTree as ET
+
+        root = ET.fromstring(content)
+        channel = root.find("channel")
+        items = []
+        if channel is not None:
+            for item in channel.findall("item")[:6]:
+                title = item.findtext("title") or "Untitled"
+                link = item.findtext("link") or ""
+                pubdate = item.findtext("pubDate")
+                description = item.findtext("description") or ""
+                # attempt to extract first image src from description HTML
+                thumb = None
+                try:
+                    import re
+
+                    m = re.search(r"<img[^>]+src=[\"']([^\"']+)[\"']", description)
+                    if m:
+                        thumb = m.group(1)
+                except Exception:
+                    thumb = None
+                items.append({"title": title, "url": link, "pubdate": pubdate, "thumb": thumb})
+    except Exception:
+        items = []
+
+    now_iso = datetime.now(timezone.utc).isoformat()
+    payload = {"items": items, "source": "live", "retrieved_at": now_iso}
+    payload["cached_at"] = int(time.time())
+    payload["cache_age"] = 0
+    _save_behance_cache(dict(payload))
+    return payload
+
+
 def _default_github_stats() -> Dict[str, Any]:
     data: Dict[str, Any] = json.loads(json.dumps(DEFAULT_GITHUB_STATS))
     data.setdefault("source", "fallback")
@@ -635,7 +732,11 @@ def inject_globals():
     projects = load_projects()
     featured_projects = [p for p in projects if p.get("featured")]
     nav_links = [
-        {"endpoint": item["endpoint"], "label": translate(item["label_key"], locale=locale)}
+        {
+            "endpoint": item["endpoint"],
+            "label": translate(item["label_key"], locale=locale),
+            "icon": item.get("icon"),
+        }
         for item in NAV_ITEMS
     ]
     available_locales = [
@@ -675,11 +776,13 @@ def landing():
     insights = translate("home.insights.items")
     if not isinstance(insights, list):
         insights = []
+    behance_payload = fetch_behance_projects()
     return render_template(
         "index.html",
         page_title=translate("home.hero.title"),
         meta_description=translate("home.hero.subtitle"),
         insights=insights,
+        behance_projects=behance_payload.get("items", []),
     )
 
 
@@ -735,6 +838,9 @@ def stats():
     force_refresh = request.args.get("refresh") == "1"
     stats_payload = fetch_github_stats(force_refresh=force_refresh)
 
+    # Behance projects (for a Behance panel similar to GitHub)
+    behance_payload = fetch_behance_projects(force_refresh=force_refresh)
+
     impact_items = translate("stats.impact.items")
     if not isinstance(impact_items, list):
         impact_items = []
@@ -778,6 +884,7 @@ def stats():
         refreshed_label=refreshed_label,
         fallback_notice=fallback_notice,
     fallback_copy=fallback_copy,
+    behance_projects=behance_payload.get("items", []),
         refresh_url=url_for("stats", refresh=1),
     )
 

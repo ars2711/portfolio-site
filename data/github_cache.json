@@ -10,7 +10,7 @@
     "repos": 12,
     "stars": 1,
     "followers": 2,
-    "recent": 5
+    "recent": 6
   },
   "languages": [
     {
@@ -44,7 +44,15 @@
       "stars": 0,
       "url": "https://github.com/ars2711/nsa-site",
       "language": "Python",
-      "pushed_at": "2025-10-21T06:36:28Z"
+      "pushed_at": "2025-10-28T21:46:37Z"
+    },
+    {
+      "name": "blogpage",
+      "description": null,
+      "stars": 0,
+      "url": "https://github.com/ars2711/blogpage",
+      "language": "HTML",
+      "pushed_at": "2025-10-28T20:00:44Z"
     },
     {
       "name": "portfolio-site",
@@ -52,7 +60,7 @@
       "stars": 0,
       "url": "https://github.com/ars2711/portfolio-site",
       "language": "Python",
-      "pushed_at": "2025-10-04T05:18:13Z"
+      "pushed_at": "2025-10-28T19:08:52Z"
     },
     {
       "name": "NeoBox",
@@ -61,18 +69,10 @@
       "url": "https://github.com/ars2711/NeoBox",
       "language": "HTML",
       "pushed_at": "2025-10-03T00:07:20Z"
-    },
-    {
-      "name": "portfolio",
-      "description": "This is the Front-end development code for my personal portfolio site",
-      "stars": 0,
-      "url": "https://github.com/ars2711/portfolio",
-      "language": "JavaScript",
-      "pushed_at": "2025-09-15T07:46:21Z"
     }
   ],
   "source": "live",
-  "retrieved_at": "2025-10-28T18:58:58.923470+00:00",
-  "cached_at": 1761677938,
+  "retrieved_at": "2025-10-29T07:45:30.325353+00:00",
+  "cached_at": 1761723930,
   "cache_age": 0
 }

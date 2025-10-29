@@ -1,5 +1,4 @@
 {% extends "base.html" %} {% block extra_head %}
-<script src="{{ url_for('static', filename='js/hero-3d.js') }}" defer></script>
 <style>
   #three-hero {
     position: absolute;
@@ -20,7 +19,7 @@
   <div id="three-hero"></div>
 
   <!-- Hero Content -->
-  <div class="container relative z-10 max-w-6xl mx-auto px-6 py-32">
+  <div class="container relative z-10 max-w-5xl mx-auto px-6 py-32">
     <div class="grid md:grid-cols-2 gap-16 items-center">
       <!-- Left Column: Text Content -->
       <div class="space-y-8">
@@ -174,6 +173,32 @@
   </div>
 </section>
 
+<!-- Behance Carousel -->
+<section class="bg-white dark:bg-slate-950 border-t border-b border-slate-200 dark:border-slate-800">
+  <div class="container max-w-5xl mx-auto px-6 py-12">
+    <div class="flex items-center justify-between mb-6">
+      <div>
+        <h3 class="text-2xl font-semibold text-slate-900 dark:text-slate-100">Selected visuals</h3>
+        <p class="text-sm text-slate-500 dark:text-slate-400">Fresh work from Behance, auto-rotating highlights.</p>
+      </div>
+      <div class="flex gap-2">
+        <button class="behance-prev inline-flex size-9 items-center justify-center rounded-full border border-slate-200 bg-white/80 text-slate-600 transition hover:border-brand/40 hover:text-brand dark:border-slate-700 dark:bg-slate-900/80">
+          <span aria-hidden="true">◀</span>
+          <span class="sr-only">Previous project</span>
+        </button>
+        <button class="behance-next inline-flex size-9 items-center justify-center rounded-full border border-slate-200 bg-white/80 text-slate-600 transition hover:border-brand/40 hover:text-brand dark:border-slate-700 dark:bg-slate-900/80">
+          <span aria-hidden="true">▶</span>
+          <span class="sr-only">Next project</span>
+        </button>
+      </div>
+    </div>
+    <div class="overflow-hidden">
+      <div class="behance-carousel-track flex gap-4 py-2 overflow-x-auto scroll-smooth snap-x snap-mandatory"></div>
+    </div>
+    <div class="behance-dots flex items-center justify-center gap-2 mt-6 md:justify-start"></div>
+  </div>
+</section>
+
 <!-- Featured Projects Section with Parallax -->
 <section
   class="relative bg-slate-50 dark:bg-slate-900/40 border-y border-slate-200 dark:border-slate-800 overflow-hidden"
@@ -191,7 +216,7 @@
     ></div>
   </div>
 
-  <div class="container relative z-10 max-w-6xl mx-auto px-6 py-24">
+  <div class="container relative z-10 max-w-5xl mx-auto px-6 py-24">
     <!-- Section Header -->
     <div class="flex items-end justify-between mb-16 scroll-fade-in">
       <div class="space-y-2">
@@ -362,7 +387,7 @@
 
 <!-- Insights Section with Slide Animations -->
 <section
-  class="container max-w-6xl mx-auto px-6 py-24"
+  class="container max-w-5xl mx-auto px-6 py-24"
   aria-labelledby="insights-title"
 >
   <div class="grid md:grid-cols-3 gap-16">

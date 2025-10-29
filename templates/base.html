@@ -66,11 +66,24 @@
     <link rel="dns-prefetch" href="https://cdn.jsdelivr.net" />
     
     <!-- Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    
+    {% set inter_font_url = "https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap&subset=latin" %}
+    {% set jetbrains_font_url = "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap&subset=latin" %}
+  <link rel="preload" as="style" href="{{ inter_font_url }}" crossorigin="anonymous" />
+  <link rel="preload" as="style" href="{{ jetbrains_font_url }}" crossorigin="anonymous" />
+  <link rel="stylesheet" href="{{ inter_font_url }}" media="print" onload="this.media='all'" crossorigin="anonymous" />
+  <link rel="stylesheet" href="{{ jetbrains_font_url }}" media="print" onload="this.media='all'" crossorigin="anonymous" />
+    <noscript>
+      <link rel="stylesheet" href="{{ inter_font_url }}" />
+      <link rel="stylesheet" href="{{ jetbrains_font_url }}" />
+    </noscript>
+
     <!-- Bootstrap Icons -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    {% set bootstrap_icons_url = "https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" %}
+  <link rel="preload" as="style" href="{{ bootstrap_icons_url }}" crossorigin="anonymous" />
+  <link rel="stylesheet" href="{{ bootstrap_icons_url }}" media="print" onload="this.media='all'" crossorigin="anonymous" />
+    <noscript>
+      <link rel="stylesheet" href="{{ bootstrap_icons_url }}" />
+    </noscript>
     
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -130,6 +143,38 @@
         },
       };
     </script>
+    <style>
+      @font-face {
+        font-family: "bootstrap-icons";
+        src: url("https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/fonts/bootstrap-icons.woff2") format("woff2"),
+             url("https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/fonts/bootstrap-icons.woff") format("woff");
+        font-weight: normal;
+        font-style: normal;
+        font-display: swap;
+      }
+
+      #mobile-menu {
+        transition: max-height 0.35s ease, opacity 0.3s ease;
+      }
+
+      #mobile-menu.open {
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .behance-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 9999px;
+        background-color: rgba(148, 163, 184, 0.55);
+        transition: transform 0.3s ease, background-color 0.3s ease;
+      }
+
+      .behance-dot.active {
+        background-color: rgb(20, 184, 166);
+        transform: scale(1.2);
+      }
+    </style>
     
     <!-- JSON-LD Structured Data for SEO and LLMs -->
     <script type="application/ld+json">
@@ -290,66 +335,53 @@
       </div>
     </div>
     <header class="bg-white/80 dark:bg-slate-950/60 backdrop-blur border-b border-slate-200 dark:border-slate-800 sticky top-0 z-40 transition-colors">
-      <div class="container max-w-6xl mx-auto px-6 py-4 flex items-center justify-between gap-4">
-        <a href="{{ url_for('landing') }}" class="text-lg font-semibold tracking-tight text-slate-800 dark:text-slate-100" data-explorer-only>{{ t('app.brand') }}</a>
-        <div class="flex items-center gap-2" data-recruiter-only>
-          <span class="command-nav text-xs uppercase tracking-[0.3em] text-slate-500">arsalan@recruiter-mode</span>
+      <div class="container max-w-5xl mx-auto px-6 py-4 flex items-center justify-between gap-4">
+        <a href="{{ url_for('landing') }}" class="text-lg font-semibold tracking-tight text-slate-800 dark:text-slate-100">{{ t('app.brand') }}</a>
+        <nav aria-label="Primary navigation" class="hidden md:flex items-center">
+          <ul class="flex items-center gap-3 text-sm font-semibold tracking-tight text-slate-700 dark:text-slate-300">
+            {% for item in nav_links %}
+            <li>
+              <a href="{{ url_for(item.endpoint) }}" class="inline-flex items-center gap-2 rounded-full px-3 py-1 transition hover:text-brand hover:bg-brand-500/10">
+                {% if item.icon %}<i class="{{ item.icon }} text-base text-brand-500/70"></i>{% endif %}
+                <span>{{ item.label }}</span>
+              </a>
+            </li>
+            {% endfor %}
+          </ul>
+        </nav>
+        <div class="flex items-center gap-3">
+          <a href="https://www.behance.net/ars2711" target="_blank" rel="noreferrer" class="hidden md:inline-flex items-center gap-2 text-sm text-slate-600 hover:text-brand">Behance ↗</a>
+          <button id="nav-toggle" class="md:hidden inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white/80 p-2 text-slate-600 shadow-sm transition hover:border-brand/40 hover:text-brand" aria-expanded="false">
+            <i class="bi bi-grid"></i>
+            <span class="sr-only">Menu</span>
+          </button>
+          <button id="sound-toggle" type="button" class="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white/80 p-2 text-slate-600 shadow-sm transition hover:border-brand/40 hover:text-brand" aria-label="{{ t('controls.sound_toggle_label') }}" data-label-on="{{ t('controls.sound_disable') }}" data-label-off="{{ t('controls.sound_enable') }}">
+            <span aria-hidden="true">🔊</span>
+          </button>
+          <button id="theme-toggle" type="button" class="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white/80 p-2 text-slate-600 shadow-sm transition hover:border-brand/40 hover:text-brand" aria-label="{{ t('controls.theme_toggle_label') }}" data-label-light="{{ t('controls.theme_label_light') }}" data-label-dark="{{ t('controls.theme_label_dark') }}">
+            <span aria-hidden="true">🌗</span>
+          </button>
         </div>
-        <div class="flex items-center gap-6">
-          <nav aria-label="Primary navigation">
-            <ul class="command-nav flex items-center gap-4 text-[11px] font-semibold uppercase tracking-[0.28em] text-slate-500 dark:text-slate-300">
-              {% for item in nav_links %}
-              <li>
-                <a
-                  href="{{ url_for(item.endpoint) }}"
-                  class="relative inline-flex items-center gap-2 rounded-full border border-transparent px-3 py-1 transition hover:border-brand/40 hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60"
-                  data-explorer-only
-                  >{{ item.label }}</a
-                >
-              </li>
-              {% endfor %}
-              <li>
-                <a
-                  href="{{ url_for('projects') }}"
-                  class="relative inline-flex items-center gap-2 rounded-full border border-transparent px-3 py-1 transition hover:border-brand/40 hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60"
-                  data-recruiter-only
-                ><span aria-hidden="true">$</span> ls projects</a>
-              </li>
-              <li>
-                <a
-                  href="{{ url_for('resume') }}"
-                  class="relative inline-flex items-center gap-2 rounded-full border border-transparent px-3 py-1 transition hover:border-brand/40 hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60"
-                  data-recruiter-only
-                ><span aria-hidden="true">$</span> cat resume</a>
-              </li>
-            </ul>
-          </nav>
-          <div class="flex items-center gap-2">
-            <div
-              class="hidden md:flex items-center command-pill text-[11px] font-semibold uppercase tracking-[0.3em] text-slate-400"
-              role="group"
-              aria-label="Experience mode"
-            >
-              <button
-                type="button"
-                data-mode-choice="explorer"
-                class="px-4 py-1.5 rounded-full transition"
-              >Explorer</button>
-              <button
-                type="button"
-                data-mode-choice="recruiter"
-                class="px-4 py-1.5 rounded-full transition"
-              >Recruiter</button>
-            </div>
-            <button
-              type="button"
-              class="md:hidden inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-white/70 px-3 py-1.5 text-xs font-semibold uppercase tracking-widest text-slate-700 shadow-sm transition hover:bg-slate-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60 dark:border-slate-700 dark:bg-slate-900/70 dark:text-slate-200 dark:hover:bg-slate-800"
-              data-mode-toggle
-            >
-              <span aria-hidden="true">🛰️</span>
-              <span data-mode-toggle-label>Explorer</span>
-            </button>
-            <button
+      </div>
+      <div id="mobile-menu" class="md:hidden bg-white/95 dark:bg-slate-950/95 border-b border-slate-200 dark:border-slate-800 opacity-0 pointer-events-none" style="max-height: 0;">
+        <div class="container max-w-5xl mx-auto px-6 py-4 flex flex-col gap-4">
+          <div class="flex items-center justify-around gap-3">
+            {% for item in nav_links %}
+            <a href="{{ url_for(item.endpoint) }}" class="icon-link flex size-12 items-center justify-center rounded-xl border border-slate-200 bg-white/80 text-slate-600 shadow-sm transition hover:border-brand/40 hover:text-brand dark:border-slate-700 dark:bg-slate-900/80 dark:text-slate-200" aria-label="{{ item.label }}">
+              {% if item.icon %}<i class="{{ item.icon }} text-lg"></i>{% else %}<span class="text-sm font-semibold">{{ item.label[0] }}</span>{% endif %}
+              <span class="sr-only">{{ item.label }}</span>
+            </a>
+            {% endfor %}
+          </div>
+          <div class="grid grid-cols-2 gap-3 text-sm text-slate-600 dark:text-slate-300">
+            <a href="{{ url_for('projects') }}" class="rounded-lg border border-slate-200 bg-white/80 px-3 py-2 text-center font-semibold tracking-wide uppercase text-xs transition hover:border-brand/50 hover:text-brand dark:border-slate-700 dark:bg-slate-900/80">Projects</a>
+            <a href="{{ url_for('resume') }}" class="rounded-lg border border-slate-200 bg-white/80 px-3 py-2 text-center font-semibold tracking-wide uppercase text-xs transition hover:border-brand/50 hover:text-brand dark:border-slate-700 dark:bg-slate-900/80">Resume</a>
+            <a href="https://www.behance.net/ars2711" target="_blank" rel="noreferrer" class="rounded-lg border border-slate-200 bg-white/80 px-3 py-2 text-center font-semibold tracking-wide uppercase text-xs transition hover:border-brand/50 hover:text-brand dark:border-slate-700 dark:bg-slate-900/80">Behance</a>
+            <a href="{{ url_for('contact') }}" class="rounded-lg border border-slate-200 bg-white/80 px-3 py-2 text-center font-semibold tracking-wide uppercase text-xs transition hover:border-brand/50 hover:text-brand dark:border-slate-700 dark:bg-slate-900/80">Contact</a>
+          </div>
+        </div>
+      </div>
+    </header>
               id="sound-toggle"
               type="button"
               class="inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-white/70 px-3 py-1.5 text-xs font-semibold uppercase tracking-widest text-slate-700 shadow-sm transition hover:bg-slate-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60 dark:border-slate-700 dark:bg-slate-900/70 dark:text-slate-200 dark:hover:bg-slate-800"
@@ -422,7 +454,7 @@
     </main>
 
     <footer class="border-t border-slate-200 bg-white/80 backdrop-blur dark:border-slate-800 dark:bg-slate-950/70">
-      <div class="container max-w-6xl mx-auto px-6 py-8 text-sm text-slate-500 flex flex-col gap-2 md:flex-row md:items-center md:justify-between dark:text-slate-400">
+  <div class="container max-w-5xl mx-auto px-6 py-8 text-sm text-slate-500 flex flex-col gap-2 md:flex-row md:items-center md:justify-between dark:text-slate-400">
         <p>&copy; {{ current_year }} {{ t('app.footer.note') }}</p>
         <div class="flex gap-4">
           <a href="https://github.com/arsalanafzal" class="hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60" aria-label="GitHub">{{ t('app.footer.links.github') }}</a>
@@ -535,22 +567,87 @@
       </div>
     </div>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" integrity="sha512-JPFXLKbx6WBHh7FprgnyLr7F0WKuWdPfJgsjvLQAmAREX0w8OJbRRqtD9h5pz50jdKQqr8wRnnQjnFCEpo/0lQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" integrity="sha512-sfC+N1HTkM6rEoA71VwMEdVume99g8M86z9b48XYqw3/ot1I0mj5Qa21h8whYaf0Zy+CnsQOhcKv937S0OeUIA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r152/three.min.js" integrity="sha512-mG2AV2XpVjrlZfz9QbCqYJoBo+J0r+pKrAphumiaLCEtIeWYQf06F305u2T4J9VtboK8jYfXvdRc8yjclUV5wQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <script>
       window.PROJECTS = {{ all_projects | tojson | safe }};
       window.ACHIEVEMENTS = {{ achievements | tojson | safe }};
+      window.BEHANCE = {{ behance_projects | default([]) | tojson | safe }};
     </script>
-    <script src="{{ url_for('static', filename='js/cursor.js') }}"></script>
-    <script src="{{ url_for('static', filename='js/scroll-animations.js') }}"></script>
-    <script src="{{ url_for('static', filename='js/sound.js') }}" defer></script>
-  <script src="{{ url_for('static', filename='js/game.js') }}" defer></script>
-    <script src="{{ url_for('static', filename='js/terminal.js') }}" defer></script>
-    <script src="{{ url_for('static', filename='js/three-widget.js') }}" defer></script>
+    <script>
+      (function(){
+        try {
+          var btn = document.getElementById('nav-toggle');
+          var menu = document.getElementById('mobile-menu');
+          if (!btn || !menu) return;
+
+          var setState = function(open) {
+            if (open) {
+              menu.classList.add('open');
+              menu.style.maxHeight = menu.scrollHeight + 'px';
+              menu.style.opacity = '1';
+              menu.setAttribute('aria-hidden', 'false');
+              btn.setAttribute('aria-expanded', 'true');
+            } else {
+              menu.classList.remove('open');
+              menu.style.maxHeight = '0px';
+              menu.style.opacity = '0';
+              menu.setAttribute('aria-hidden', 'true');
+              btn.setAttribute('aria-expanded', 'false');
+            }
+          };
+
+          btn.addEventListener('click', function(){
+            var open = !menu.classList.contains('open');
+            setState(open);
+          });
+
+          window.addEventListener('resize', function(){
+            if (window.innerWidth >= 768) {
+              setState(false);
+            }
+          });
+
+          setState(false);
+        } catch (e) {}
+      })();
+    </script>
+    <script>
+      window.__assetConfig = {
+        cdn: {
+          gsap: {
+            src: "https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js",
+            integrity: "sha512-JPFXLKbx6WBHh7FprgnyLr7F0WKuWdPfJgsjvLQAmAREX0w8OJbRRqtD9h5pz50jdKQqr8wRnnQjnFCEpo/0lQ==",
+            crossorigin: "anonymous",
+            referrerpolicy: "no-referrer"
+          },
+          scrollTrigger: {
+            src: "https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js",
+            integrity: "sha512-sfC+N1HTkM6rEoA71VwMEdVume99g8M86z9b48XYqw3/ot1I0mj5Qa21h8whYaf0Zy+CnsQOhcKv937S0OeUIA==",
+            crossorigin: "anonymous",
+            referrerpolicy: "no-referrer"
+          },
+          three: {
+            src: "https://cdnjs.cloudflare.com/ajax/libs/three.js/r152/three.min.js",
+            integrity: "sha512-mG2AV2XpVjrlZfz9QbCqYJoBo+J0r+pKrAphumiaLCEtIeWYQf06F305u2T4J9VtboK8jYfXvdRc8yjclUV5wQ==",
+            crossorigin: "anonymous",
+            referrerpolicy: "no-referrer"
+          }
+        },
+        static: {
+          cursor: "{{ url_for('static', filename='js/cursor.js') }}",
+          sound: "{{ url_for('static', filename='js/sound.js') }}",
+          game: "{{ url_for('static', filename='js/game.js') }}",
+          terminal: "{{ url_for('static', filename='js/terminal.js') }}",
+          threeWidget: "{{ url_for('static', filename='js/three-widget.js') }}",
+          hero: "{{ url_for('static', filename='js/hero-3d.js') }}",
+          scrollAnimations: "{{ url_for('static', filename='js/scroll-animations.js') }}",
+          achievements: "{{ url_for('static', filename='js/achievements.js') }}",
+          behance: "{{ url_for('static', filename='js/behance-carousel.js') }}",
+          pwa: "{{ url_for('static', filename='js/pwa.js') }}"
+        }
+      };
+    </script>
     <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
-    <script src="{{ url_for('static', filename='js/achievements.js') }}" defer></script>
-    <script src="{{ url_for('static', filename='js/pwa.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='js/lazy-loader.js') }}" defer></script>
     {% block extra_scripts %}{% endblock %}
   </body>
 </html>
